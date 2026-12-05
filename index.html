@@ -1,0 +1,1527 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Master</title>
+<style>
+:root{--bg:#f4f5ff;--card:#fff;--text:#242541;--muted:#777991;--accent:#6558e8;--soft:#eceaff;--border:#e8e8f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
+body[data-theme="blue"]{--bg:#edf5ff;--card:#fff;--text:#19304d;--muted:#64758c;--accent:#3478d4;--soft:#e1edff;--border:#dce7f5}
+body[data-theme="green"]{--bg:#eff8f2;--card:#fff;--text:#204333;--muted:#718679;--accent:#279568;--soft:#def5e8;--border:#d9ebdf}
+body[data-theme="pink"]{--bg:#fff1f6;--card:#fff;--text:#54283d;--muted:#987386;--accent:#df6497;--soft:#ffe2ed;--border:#f2dce5}
+body[data-theme="dark"]{--bg:#171827;--card:#24263a;--text:#f1f0ff;--muted:#aaaac2;--accent:#9a8cff;--soft:#383452;--border:#3b3d53}
+body[data-theme="light"]{--bg:#f7f7f7;--card:#fff;--text:#292929;--muted:#777;--accent:#555;--soft:#eaeaea;--border:#e5e5e5}
+body[data-font="large"]{font-size:18px}
+body[data-font="small"]{font-size:14px}
+header{background:linear-gradient(120deg,#6255e7,#9b69e9);color:white;padding:25px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;opacity:.9}
+select,input,button{font:inherit}
+header select{padding:10px;border:0;border-radius:10px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:15px 6%;background:var(--card);position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #2525500d}
+nav button,.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--soft);color:var(--accent);font-weight:bold;cursor:pointer}
+nav button.active,.btn.primary{background:var(--accent);color:white}
+main{max-width:1150px;margin:25px auto;padding:0 18px}
+.page{display:none}.page.active{display:block}
+h2{margin-top:5px}h3{margin-top:0}
+.muted{color:var(--muted);line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:18px 0}
+.card,.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:19px;box-shadow:0 5px 18px #25255008}
+.card{cursor:pointer;transition:.15s}.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.lesson-layout{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.lesson-list{display:flex;flex-direction:column;gap:7px}
+.lesson-list button{text-align:left;padding:12px;border:1px solid var(--border);background:var(--card);border-radius:10px;cursor:pointer;color:var(--text)}
+.lesson-list button.active{border-color:var(--accent);background:var(--soft)}
+.lesson-content{min-height:300px;line-height:1.7}
+.lesson-section{padding:16px 0;border-bottom:1px solid var(--border)}
+.lesson-section h3{margin:0 0 10px}
+.lesson-section p{line-height:1.8}
+.answer-box{background:var(--soft);border-radius:12px;padding:14px;margin:14px 0}
+.answer-box summary{cursor:pointer;font-weight:bold;color:var(--accent)}
+.answer-box p{margin-bottom:0}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:18px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.example{background:var(--soft);border-left:4px solid var(--accent);padding:12px 15px;border-radius:8px;margin:12px 0;line-height:1.7}
+.rule{padding:13px;background:var(--bg);border-radius:10px;margin:10px 0;line-height:1.7}
+input[type=text],select.filter{padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);width:100%;margin:8px 0}
+.exercise{padding:14px;background:var(--bg);border-radius:12px;margin:12px 0}
+.exercise input{max-width:250px;padding:9px;border:1px solid var(--border);border-radius:8px}
+.result{font-weight:bold;margin-top:8px}
+.word{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid var(--border)}
+.word strong{color:var(--accent)}
+.progress-track{height:12px;background:var(--soft);border-radius:20px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;background:var(--accent);border-radius:20px;width:0}.day-card.today{border:2px solid var(--accent)}
+#calendarDays{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.day-words .word{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding:8px 0}
+.day-words button{border:0;border-radius:8px;padding:7px 10px;background:var(--soft);color:var(--accent);cursor:pointer}.day-card h3{margin-bottom:6px}.day-words{line-height:1.8;margin:10px 0}.word-actions button{border:0;border-radius:8px;padding:7px 10px;background:var(--soft);color:var(--accent);cursor:pointer}.word.learned{opacity:.62}.word.learned strong{text-decoration:line-through}.theme-choice{padding:15px;border:2px solid var(--border);border-radius:13px;cursor:pointer;background:var(--card);color:var(--text);text-align:center}
+.theme-choice.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+.theme-circle{width:32px;height:32px;border-radius:50%;margin:0 auto 8px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid var(--border)}
+footer{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:700px){.lesson-layout{grid-template-columns:1fr}nav{position:static}header{padding:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>✦ English Master</h1><p>Изучай английский от A1 до C2</p></div>
+ <select id="interfaceLang" onchange="changeLanguage()">
+  <option value="ru">Русский интерфейс</option>
+  <option value="en">English interface</option>
+  <option value="it">Interfaccia italiana</option>
+  <option value="es">Interfaz español</option>
+  <option value="de">Deutsche Oberfläche</option>
+  <option value="fr">Interface français</option>
+ </select>
+</header>
+<nav>
+ <button class="active" onclick="showPage('home',this)">Главная</button>
+ <button onclick="showPage('lessons',this)">Уроки</button>
+ <button onclick="showPage('topics',this)">Темы и правила</button>
+ <button onclick="showPage('dictionary',this)">Словарь</button>
+  <button onclick="showPage('calendar',this)">Календарь слов</button>
+ <button onclick="showPage('practice',this)">Практика</button>
+ <button onclick="showPage('settings',this)">Настройки ⚙️</button>
+</nav>
+<main>
+
+<section id="home" class="page active">
+ <div class="panel">
+  <span class="tag">ТВОЙ ПУТЬ К АНГЛИЙСКОМУ</span>
+  <h2>Начни изучать английский!</h2>
+  <p class="muted">Проходи полный курс от A1 до C2: грамматика, лексика, чтение, письмо, аудирование и устная речь. Занимайся в собственном темпе без ограничений.</p>
+  <button class="btn primary" onclick="showPage('lessons',document.querySelectorAll('nav button')[1])">Перейти к урокам →</button>
+ </div>
+ <div class="panel" id="homeProgress"></div>
+ <h2>Уровни обучения</h2><p class="muted">Полная программа от начального A1 до мастерского C2: последовательно развивай грамматику, словарный запас и все языковые навыки.</p>
+ <div class="cards">
+  <div class="card" onclick="filterLessons('A1')"><span class="tag">A1</span><h3>Начальный</h3><p class="muted">Базовые фразы, простая грамматика и повседневное общение.</p></div>
+  <div class="card" onclick="filterLessons('A2')"><span class="tag">A2</span><h3>Элементарный</h3><p class="muted">Общение в знакомых ситуациях и расширение грамматики.</p></div>
+  <div class="card" onclick="filterLessons('B1')"><span class="tag">B1</span><h3>Средний</h3><p class="muted">Уверенное общение, сложные конструкции и связная речь.</p></div>
+  <div class="card" onclick="filterLessons('B2')"><span class="tag">B2</span><h3>Выше среднего</h3><p class="muted">Свободное обсуждение, аргументация, сложная грамматика.</p></div>
+  <div class="card" onclick="filterLessons('C1')"><span class="tag">C1</span><h3>Продвинутый</h3><p class="muted">Нюансы смысла, академический и профессиональный английский.</p></div>
+  <div class="card" onclick="filterLessons('C2')"><span class="tag">C2</span><h3>Мастерский</h3><p class="muted">Тонкие смысловые оттенки, стилистика и свободное владение языком.</p></div>
+ </div>
+ <div class="panel">
+  <h3>Как правильно заниматься</h3>
+  <p class="muted">1. Прочитай конспект урока.<br>2. Разбери грамматические правила.<br>3. Прочитай примеры и переводы.<br>4. Выполни классную работу.<br>5. Проверь себя и сделай домашнее задание.<br>6. Повторяй новые слова из словаря.</p>
+ </div>
+</section>
+
+<section id="lessons" class="page">
+ <h2>Уроки английского</h2>
+ <p class="muted">Полный курс A1–C2: грамматика, лексика, чтение, аудирование, письмо, разговорная практика и стилистика. Каждый урок содержит конспект, правила, примеры, типичные ошибки, классную работу и домашнее задание.</p>
+ <select class="filter" id="levelFilter" onchange="renderLessons()">
+  <option value="Все" selected>Все уровни A1–C2</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option>
+ </select>
+ <div class="lesson-layout">
+  <div class="lesson-list" id="lessonList"></div>
+  <article class="panel lesson-content" id="lessonContent"><h3>Выбери урок</h3><p class="muted">Материалы появятся здесь.</p></article>
+ </div>
+</section>
+
+<section id="topics" class="page">
+ <h2>Темы и грамматические правила</h2>
+ <p class="muted">Отдельный справочник грамматики. Найди нужную тему и открой объяснение.</p>
+ <input id="topicSearch" type="text" placeholder="Поиск темы..." oninput="renderTopics()">
+ <div class="cards" id="topicCards"></div>
+ <article class="panel" id="topicDetail"><p class="muted">Нажми на тему, чтобы открыть подробное объяснение.</p></article>
+</section>
+
+<section id="dictionary" class="page">
+ <h2>Словарь английских слов</h2>
+ <p class="muted">Словарь B1–C2: тематические группы, поиск и отметки выученного. Всего в словаре: <b id="dictionaryTotal"></b>.</p>
+ <input id="wordSearch" type="text" placeholder="Найти слово или перевод..." oninput="renderWords()">
+ <select class="filter" id="wordLevel" onchange="renderWords()"><option value="Все" selected>Все уровни B1–C2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+ <select class="filter" id="wordGroup" onchange="renderWords()"><option value="Все">Все группы</option><option>Базовые слова</option><option>Семья</option><option>Еда</option><option>Дом</option><option>Путешествия</option><option>Работа и учёба</option><option>Общение</option><option>Чувства</option><option>Природа</option><option>Город</option><option>Глаголы</option><option>Повседневная жизнь</option><option>Люди и отношения</option><option>Дом и быт</option><option>Город и транспорт</option><option>Эмоции и общение</option><option>Важные глаголы и абстрактные слова</option><option>Природа и здоровье</option></select>
+ <div class="panel" id="wordList"></div>
+</section>
+
+
+<section id="calendar" class="page">
+ <h2>Календарь изучения слов</h2>
+ <p class="muted">План на каждый день: 7 новых слов уровня B1–C2, отметки изученного и общий прогресс. Даты начинаются с сегодняшнего дня.</p>
+ <div class="panel" id="calendarProgress"></div>
+ <div class="cards" id="calendarDays"></div>
+</section>
+
+
+
+<section id="practice" class="page">
+ <h2>Практика</h2>
+ <p class="muted">Проверь, насколько хорошо ты усвоил материал.</p>
+ <div class="panel">
+  <span class="tag">УПРАЖНЕНИЕ 1</span>
+  <h3>Выбери правильный вариант</h3>
+  <p>She ___ a student.</p>
+  <label><input type="radio" name="q1" value="am"> am</label><br>
+  <label><input type="radio" name="q1" value="is"> is</label><br>
+  <label><input type="radio" name="q1" value="are"> are</label><br>
+  <button class="btn primary" onclick="checkRadio()">Проверить</button><div id="r1" class="result"></div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <span class="tag">УПРАЖНЕНИЕ 2</span>
+  <h3>Вставь правильную форму</h3>
+  <p>Yesterday I ___ (go) to school.</p>
+  <input id="q2" type="text" placeholder="Твой ответ">
+  <button class="btn primary" onclick="checkText()">Проверить</button><div id="r2" class="result"></div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <span class="tag">УПРАЖНЕНИЕ 3</span>
+  <h3>Переведи на английский</h3>
+  <p>Я уже закончил свою работу.</p>
+  <input id="q3" type="text" placeholder="Напиши предложение">
+  <button class="btn primary" onclick="checkTranslation()">Проверить</button><div id="r3" class="result"></div>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h2>Настройки приложения</h2>
+ <p class="muted">Настрой English Master под себя.</p>
+ <div class="panel">
+  <h3>🎨 Цветовая тема</h3>
+  <p class="muted">Выбери оформление приложения.</p>
+  <div class="cards">
+   <button class="theme-choice" onclick="setTheme('purple')"><div class="theme-circle" style="background:#6558e8"></div>Фиолетовая</button>
+   <button class="theme-choice" onclick="setTheme('blue')"><div class="theme-circle" style="background:#3478d4"></div>Синяя</button>
+   <button class="theme-choice" onclick="setTheme('green')"><div class="theme-circle" style="background:#279568"></div>Зелёная</button>
+   <button class="theme-choice" onclick="setTheme('pink')"><div class="theme-circle" style="background:#df6497"></div>Розовая</button>
+   <button class="theme-choice" onclick="setTheme('dark')"><div class="theme-circle" style="background:#24263a"></div>Тёмная</button>
+   <button class="theme-choice" onclick="setTheme('light')"><div class="theme-circle" style="background:#eeeeee"></div>Светлая</button>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h3>🔤 Размер текста</h3>
+  <div class="settings-row">
+   <span>Размер шрифта</span>
+   <select id="fontSetting" onchange="setFont(this.value)">
+    <option value="normal">Обычный</option>
+    <option value="large">Большой</option>
+    <option value="small">Маленький</option>
+   </select>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h3>🌍 Язык интерфейса</h3>
+  <p class="muted">Выбери язык в меню в верхней части приложения.</p>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h3>💾 Данные приложения</h3>
+  <p class="muted">Цветовая тема и размер текста сохраняются автоматически.</p>
+  <button class="btn" onclick="resetSettings()">Сбросить настройки</button>
+ </div>
+</section>
+
+</main>
+<footer>English Master · Учись в собственном темпе</footer>
+
+<script>
+const lessons=[
+{level:"A1",title:"Алфавит и звуки",text:"Английский алфавит состоит из 26 букв. Важно понимать разницу между названием буквы и её звуком в слове. Одна буква может произноситься по-разному в зависимости от слова. Начинай с изучения алфавита, затем переходи к чтению коротких слов.",rules:["Гласные буквы: A, E, I, O, U. Буква Y иногда тоже передаёт гласный звук.","Согласные: остальные буквы алфавита.","Буквосочетание sh обычно передаёт один звук, как в слове she.","Буквосочетание th имеет особое произношение, как в слове think.","Не всегда можно определить произношение слова только по написанию. Новые слова полезно слушать."],examples:["A — apple — яблоко.","B — book — книга.","C — cat — кошка.","D — dog — собака.","E — egg — яйцо."],classwork:"Назови по-английски буквы A, B, C, D, E. Прочитай слова apple, book, cat, dog, egg. Попробуй составить короткие слова из знакомых букв.",home:"Запиши английский алфавит по порядку. Выучи первые 10 букв и подбери к каждой по одному слову."},
+{level:"A1",title:"Приветствия и знакомство",text:"При знакомстве важно уметь поздороваться, назвать своё имя, спросить имя собеседника и попрощаться. В английском есть нейтральные и более неформальные варианты приветствия.",rules:["Hello — универсальное приветствие.","Hi — более неформальный вариант.","Good morning — доброе утро.","Good afternoon — добрый день.","Good evening — добрый вечер.","Good night обычно говорят перед сном или при прощании поздно вечером."],examples:["Hello! My name is Alex. — Привет! Меня зовут Алекс.","What's your name? — Как тебя зовут?","Nice to meet you. — Приятно познакомиться.","How are you? — Как дела?","I'm fine, thank you. — Хорошо, спасибо."],classwork:"Составь диалог из четырёх реплик: приветствие, вопрос об имени, ответ и прощание. Затем прочитай его вслух.",home:"Напиши небольшой диалог знакомства из 6–8 реплик. Используй Hello, What's your name и Nice to meet you."},
+{level:"A1",title:"Личные местоимения",text:"Личные местоимения заменяют имена людей, предметов и животных. Они помогают не повторять существительные в каждом предложении. В английском языке местоимение обычно ставится перед глаголом.",rules:["I — я. Всегда пишется с большой буквы.","You — ты или вы.","He — он, She — она, It — оно или предмет.","We — мы, They — они.","Местоимение стоит перед глаголом: She reads.","Для людей обычно используются he и she, для предметов — it."],examples:["I am Alex. — Я Алекс.","He is my friend. — Он мой друг.","We study English. — Мы изучаем английский.","They live in London. — Они живут в Лондоне.","It is a dog. — Это собака."],classwork:"Замени существительные местоимениями: Anna, Tom, my parents, the dog, my brother and I.",home:"Напиши 10 предложений, используя все английские личные местоимения."},
+{level:"A1",title:"Числа и даты",text:"Числа используются для возраста, времени, покупок, дат и количества предметов. В английском важно различать количественные и порядковые числительные.",rules:["One, two, three — количественные числа.","First, second, third — порядковые числа.","Возраст: I am fifteen years old.","Twenty-one пишется через дефис.","Для дат часто используют порядковые числительные."],examples:["I have two brothers. — У меня два брата.","Today is the first of May. — Сегодня первое мая.","She is sixteen years old. — Ей шестнадцать лет.","There are five books. — Там пять книг."],classwork:"Напиши числа от 1 до 20 по-английски и переведи: twenty-five, thirty, first, second.",home:"Напиши дату и пять предложений с числами."},
+{level:"A1",title:"Глагол to be",text:"Глагол to be означает «быть», «являться» или «находиться». В настоящем времени он имеет три формы: am, is, are. Выбор формы зависит от подлежащего. В английском предложении to be обычно нельзя просто пропустить.",rules:["I → am.","He / She / It → is.","You / We / They → are.","Отрицание: am not, is not (isn't), are not (aren't).","Вопрос: Am/Is/Are + подлежащее + остальная часть?","В кратком ответе: Yes, I am. / No, she isn't."],examples:["I am a student. — Я ученик.","She is happy. — Она счастлива.","They aren't at home. — Их нет дома.","Are you ready? — Ты готов?","Is he your brother? — Он твой брат?"],classwork:"Вставь форму to be: I ___ happy. He ___ my brother. They ___ students. Затем сделай эти предложения отрицательными.",home:"Напиши 5 утвердительных, 3 отрицательных и 3 вопросительных предложения с to be."},
+{level:"A1",title:"Present Simple",text:"Present Simple используется для привычек, регулярных действий, фактов и расписаний. Это одно из самых важных времён английского языка. Оно не обязательно означает, что действие происходит прямо сейчас.",rules:["I/You/We/They + начальная форма глагола.","He/She/It + глагол с окончанием -s или -es.","После -ch, -sh, -ss, -x и -o часто добавляется -es.","Отрицание: do not (don't) / does not (doesn't) + начальная форма.","Вопрос: Do/Does + подлежащее + начальная форма глагола?","После does и doesn't окончание -s у основного глагола исчезает."],examples:["I play football every day. — Я играю в футбол каждый день.","She works at school. — Она работает в школе.","He doesn't like tea. — Он не любит чай.","Do you speak English? — Ты говоришь по-английски?","Does she read books? — Она читает книги?"],classwork:"Поставь глагол в правильную форму: She (read) books. They (play) tennis. He (watch) TV. Сделай два вопроса.",home:"Напиши 8 предложений о своём обычном дне. Используй always, usually, sometimes и never."},
+{level:"A1",title:"Артикли a, an, the",text:"Артикли ставятся перед существительными. A и an обычно используются, когда мы говорим об одном неопределённом предмете. The обозначает конкретный или уже известный предмет.",rules:["A ставится перед согласным звуком: a book, a car.","An ставится перед гласным звуком: an apple, an hour.","The используется, когда понятно, о каком предмете идёт речь.","A/an используются с исчисляемыми существительными в единственном числе.","Перед множественным числом a/an не ставятся."],examples:["I have a dog. — У меня есть собака.","The dog is black. — Эта собака чёрная.","She eats an orange. — Она ест апельсин.","The sun is bright. — Солнце яркое."],classwork:"Выбери артикль: ___ apple, ___ table, ___ sun, ___ university, ___ orange.",home:"Придумай 9 предложений с a, an и the. Объясни выбор артикля в каждом случае."},
+{level:"A1",title:"Притяжательные местоимения",text:"Притяжательные слова показывают, кому принадлежит предмет. Важно различать слова, которые стоят перед существительным, и самостоятельные притяжательные местоимения.",rules:["my — мой, your — твой/ваш.","his — его, her — её, its — его/её для предмета или животного.","our — наш, their — их.","Mine, yours, his, hers, ours, theirs используются самостоятельно.","My book, но The book is mine."],examples:["This is my phone. — Это мой телефон.","Her name is Anna. — Её зовут Анна.","This house is theirs. — Этот дом принадлежит им.","Our teacher is kind. — Наш учитель добрый."],classwork:"Переведи: моя книга, его машина, их дом, наша школа. Затем замени my на mine там, где это возможно.",home:"Напиши 8 предложений о вещах, используя притяжательные местоимения."},
+{level:"A1",title:"There is / There are",text:"Конструкции There is и There are используются, чтобы сказать, что где-то что-то находится или существует. Они часто встречаются при описании комнаты, города или местоположения.",rules:["There is + один предмет или неисчисляемое существительное.","There are + несколько предметов.","Отрицание: There isn't / There aren't.","Вопрос: Is there...? / Are there...?","Краткие ответы: Yes, there is. / No, there aren't."],examples:["There is a book on the table. — На столе есть книга.","There are three windows. — Есть три окна.","Is there a bank near here? — Здесь поблизости есть банк?","There isn't any milk. — Молока нет."],classwork:"Составь 4 предложения о своей комнате с There is и There are.",home:"Опиши свою квартиру или дом в 8 предложениях."},
+{level:"A2",title:"Past Simple",text:"Past Simple описывает завершённые действия в прошлом. Время часто используется с yesterday, last week, last year, two days ago и другими указателями прошлого.",rules:["Правильные глаголы: основа + -ed (work → worked).","Неправильные глаголы имеют вторую форму (go → went).","Отрицание: did not (didn't) + начальная форма.","Вопрос: Did + подлежащее + начальная форма?","После did и didn't нельзя использовать вторую форму глагола.","Глагол to be в прошлом имеет формы was и were."],examples:["I visited London last year. — Я посетил Лондон в прошлом году.","She went home. — Она пошла домой.","We didn't watch TV. — Мы не смотрели телевизор.","Did you call him? — Ты звонил ему?","He was tired yesterday. — Вчера он устал."],classwork:"Поставь в Past Simple: go, play, see, study, buy. Составь вопрос с did.",home:"Напиши рассказ из 8–10 предложений о том, что делал вчера."},
+{level:"A2",title:"Future Simple",text:"Future Simple используется для прогнозов, обещаний, спонтанных решений и будущих действий. Основной вспомогательный элемент — will.",rules:["Утверждение: will + начальная форма глагола.","Отрицание: will not (won't) + глагол.","Вопрос: Will + подлежащее + глагол?","После will глагол не меняется.","Will часто используется для обещаний и предположений."],examples:["I will help you. — Я помогу тебе.","It won't rain. — Дождя не будет.","Will they come? — Они придут?","I think she will win. — Думаю, она победит."],classwork:"Составь предложения с will: help, travel, study. Преврати два предложения в вопросы.",home:"Напиши 7 предложений о своих планах и прогнозах."},
+{level:"A2",title:"Present Continuous",text:"Present Continuous описывает действие, происходящее сейчас или в текущий период. Также время используется для временных ситуаций и заранее запланированных ближайших событий.",rules:["Утверждение: am/is/are + глагол-ing.","Отрицание: am not/isn't/aren't + глагол-ing.","Вопрос: Am/Is/Are + подлежащее + глагол-ing?","Частые подсказки: now, at the moment, right now.","Если глагол заканчивается на -e, она часто исчезает перед -ing: make → making."],examples:["I am reading now. — Я сейчас читаю.","She is not sleeping. — Она не спит.","Are you listening? — Ты слушаешь?","We are studying English this week. — На этой неделе мы изучаем английский."],classwork:"Поставь в Present Continuous: I (write), he (run), they (study), she (make).",home:"Опиши, что сейчас делают 5 человек. Используй разные формы am/is/are."},
+{level:"A2",title:"Сравнительная и превосходная степени",text:"Прилагательные позволяют сравнивать людей, предметы и явления. В английском языке есть сравнительная и превосходная степени.",rules:["Короткие прилагательные: tall → taller → the tallest.","Прилагательные на -y: happy → happier → the happiest.","Длинные прилагательные: more interesting, the most interesting.","Исключения: good → better → the best; bad → worse → the worst.","В сравнении часто используется than."],examples:["Tom is taller than Ben. — Том выше Бена.","This is the most interesting book. — Это самая интересная книга.","Today is better than yesterday. — Сегодня лучше, чем вчера."],classwork:"Сравни: big, small, beautiful, good, bad.",home:"Напиши 6 сравнений людей, городов или предметов."},
+{level:"A2",title:"Модальные глаголы can, must, should",text:"Модальные глаголы выражают способность, обязанность, разрешение, совет или необходимость. После них используется глагол без частицы to.",rules:["Can — уметь или иметь возможность.","Must — обязанность или сильная необходимость.","Should — совет или рекомендация.","Вопрос: Can you...? Must I...?","После модального глагола не добавляется -s: He can swim.","Could может выражать вежливую просьбу или способность в прошлом."],examples:["I can swim. — Я умею плавать.","You must do your homework. — Ты должен сделать домашнее задание.","You should sleep well. — Тебе следует хорошо высыпаться.","Can I ask a question? — Можно задать вопрос?","Could you help me? — Не могли бы вы мне помочь?"],classwork:"Составь по два предложения с can, must и should. Одно предложение сделай вопросительным.",home:"Напиши 9 предложений: умения, обязанности и советы."},
+{level:"B1",title:"Present Perfect",text:"Present Perfect связывает прошлое с настоящим. Он используется, когда важен результат, жизненный опыт или действие, начавшееся в прошлом и продолжающееся сейчас. Важен не момент события, а его связь с настоящим.",rules:["Формула: have/has + третья форма глагола (V3).","I/You/We/They → have; He/She/It → has.","Отрицание: haven't/hasn't + V3.","Вопрос: Have/Has + подлежащее + V3?","Already — уже; just — только что; yet — ещё/уже в вопросах и отрицаниях.","Ever — когда-либо; never — никогда.","Since указывает начальную точку периода, for — его продолжительность.","Неправильные глаголы нужно учить в трёх формах: go-went-gone."],examples:["I have finished my homework. — Я закончил домашнюю работу.","She has just arrived. — Она только что приехала.","Have you ever been to Italy? — Ты когда-нибудь был в Италии?","We have lived here for five years. — Мы живём здесь пять лет.","He hasn't called me yet. — Он мне ещё не позвонил."],classwork:"Поставь глаголы в Present Perfect: I (see) this film. She (finish) her work. They (not arrive) yet. Составь вопрос с ever.",home:"Напиши 8 предложений в Present Perfect: 3 с already/just, 2 с yet, 3 с ever/never."},
+{level:"B1",title:"Present Perfect vs Past Simple",text:"Оба времени говорят о прошлом, но смысл отличается. Past Simple указывает на завершённое время в прошлом. Present Perfect связывает событие с настоящим и не указывает конкретное завершённое время.",rules:["Past Simple: yesterday, last year, in 2020, two days ago.","Present Perfect: ever, never, already, just, yet, so far.","Если названо конкретное завершённое время, обычно используется Past Simple.","Если важен опыт или результат сейчас, часто используется Present Perfect.","Past Simple отвечает на вопрос «Когда это произошло?», Present Perfect — «Было ли это когда-нибудь?» или «Каков результат сейчас?»."],examples:["I saw this film yesterday. — Я посмотрел этот фильм вчера.","I have seen this film. — Я видел этот фильм (опыт).","She lost her key last week. — Она потеряла ключ на прошлой неделе.","She has lost her key. — Она потеряла ключ (сейчас его нет)."],classwork:"Выбери время: I ___ (visit) Paris in 2022. I ___ (never/try) sushi. She ___ (call) me yesterday.",home:"Составь 5 пар предложений, показывающих разницу между этими временами."},
+{level:"B1",title:"Past Continuous",text:"Past Continuous описывает действие, которое происходило в определённый момент в прошлом. Часто используется для фона события или действия, прерванного другим событием.",rules:["Формула: was/were + глагол-ing.","I/He/She/It → was.","You/We/They → were.","Отрицание: wasn't/weren't + глагол-ing.","Вопрос: Was/Were + подлежащее + глагол-ing?","While часто вводит длительное действие, when — событие, которое его прерывает."],examples:["I was reading at 8 pm. — Я читал в восемь вечера.","She was cooking when I called. — Она готовила, когда я позвонил.","They weren't sleeping. — Они не спали.","Were you studying? — Ты занимался?"],classwork:"Поставь глаголы в Past Continuous: I (read), they (play), she (cook).",home:"Напиши рассказ о том, что происходило вчера вечером, используя 8 предложений."},
+{level:"B1",title:"First Conditional",text:"First Conditional используется для реальных и возможных ситуаций в будущем. Условие выражается через if, а результат — через will.",rules:["Формула: If + Present Simple, will + начальная форма глагола.","После if обычно не ставится will в обычном First Conditional.","Части предложения можно менять местами.","Если условие стоит в начале, обычно ставится запятая.","Unless означает if not — если не."],examples:["If it rains, I will stay at home. — Если пойдёт дождь, я останусь дома.","If you study, you will pass the exam. — Если ты будешь заниматься, ты сдашь экзамен.","I will call you if I have time. — Я позвоню тебе, если у меня будет время.","Unless you hurry, you will be late. — Если ты не поторопишься, опоздаешь."],classwork:"Закончи: If I have free time, ...; If it is sunny, ...; If I study hard, ...",home:"Составь 8 предложений First Conditional о реальных планах."}
+];
+
+const deepLessons = {"Алфавит и звуки":{"theory":"Английское письмо и произношение не совпадают один к одному: одна буква может обозначать разные звуки, а один звук иногда передаётся сочетанием букв. Поэтому учи слово сразу в трёх видах: написание, произношение и значение. Названия букв нужны, чтобы диктовать слова и понимать spelling (произнесение по буквам), но при чтении произносится звук в конкретном слове.","formation":"Пять основных гласных букв: A, E, I, O, U. Буква Y тоже может передавать гласный звук: my, happy. Согласные сочетания часто читаются как один звук: sh в she, ch в chair, th в think/this. Буквосочетание ee часто даёт долгий звук /iː/ (see), а oo может звучать по-разному (book, moon).","when":"Начинай чтение с коротких знакомых слов. Сначала произнеси слово целиком по аудиозаписи, затем повтори его, а уже после этого запоминай буквенный состав. Не пытайся всегда читать английское слово по правилам русского языка.","examples":["name — имя; буква a здесь читается не так, как в cat.","cat — кошка; короткий гласный звук.","ship — корабль; sh передаёт один звук.","think — думать; th — особый межзубный звук.","phone — телефон; ph читается как /f/."],"mistakes":["Называть буквы вместо звуков при чтении слова.","Считать, что каждая гласная всегда читается одинаково.","Игнорировать сочетания sh, ch, th, ph."],"practice":"1) Прочитай вслух: cat, name, ship, chair, phone. 2) Подчеркни сочетания букв в ship, chair, think, phone. 3) Продиктуй по буквам своё имя на английском.","answers":"ship — sh; chair — ch; think — th; phone — ph. Важно: название буквы и её звук в слове — не одно и то же."},"Приветствия и знакомство":{"theory":"Для короткого знакомства достаточно уметь поздороваться, представиться, спросить имя, сказать, откуда ты, и попрощаться. Выбор приветствия зависит от ситуации: Hi обычно звучит непринуждённо, Hello подходит почти везде. Good morning говорят утром, Good afternoon — днём, Good evening — вечером. Good night — обычно пожелание спокойной ночи или прощание перед сном, а не обычное вечернее приветствие.","formation":"Шаблон знакомства: Hello! + My name is ... / I'm ... Затем вопрос What's your name? Ответ: I'm ... или My name is ... Чтобы спросить о самочувствии: How are you? Возможные ответы: I'm fine, thanks; I'm good; Not bad. Для вежливого завершения: Nice to meet you и Goodbye/See you.","when":"Используй My name is в более нейтральном представлении, а I'm — в обычном разговоре. Nice to meet you говорят при первой встрече. How are you? часто является приветственной формулой; собеседник обычно ожидает короткий ответ, а не длинный рассказ.","examples":["A: Hi! I'm Alex. What's your name? — Привет! Я Алекс. Как тебя зовут?","B: I'm Sam. Nice to meet you. — Я Сэм. Приятно познакомиться.","A: Nice to meet you too. — Мне тоже приятно познакомиться.","Good morning, Mr Brown. — Доброе утро, мистер Браун.","See you tomorrow! — До встречи завтра!"],"mistakes":["Good night использовать вместо Good evening при встрече.","Говорить My name Alex без is: правильно My name is Alex.","Путать too (тоже) и to (предлог/частица)."],"practice":"Составь диалог из 6–8 реплик: приветствие, имя, вопрос How are you?, ответ, Nice to meet you и прощание. Затем измени имена и разыграй диалог второй раз.","answers":"Возможный ответ: Hi! I'm Kate. What's your name? — Hello! I'm Ben. How are you? — I'm fine, thanks. And you? — I'm great. Nice to meet you! — Nice to meet you too. See you!"},"Личные местоимения":{"theory":"Личное местоимение заменяет существительное или имя, чтобы не повторять его. В английском предложении местоимение обычно является подлежащим и стоит перед сказуемым. Важно различать число и лицо: I — говорящий, you — собеседник, he/she/it — один человек или предмет, we — говорящий вместе с другими, they — несколько людей или предметов.","formation":"I — я; you — ты/вы; he — он; she — она; it — оно/это; we — мы; they — они. В английском I всегда пишется с заглавной буквы. He и she обычно относятся к людям; it — к предметам, животным, погоде и ситуациям. You имеет одну форму и для единственного, и для множественного числа.","when":"Замена: Anna is a student → She is a student. Tom and I are friends → We are friends. The books are new → They are new. Для животных it часто используется, если пол животного не важен; если пол известен и животное воспринимается как питомец, возможны he/she.","examples":["I study English. — Я изучаю английский.","He plays chess. — Он играет в шахматы.","She is my sister. — Она моя сестра.","It is cold today. — Сегодня холодно.","We live here. They live there. — Мы живём здесь. Они живут там."],"mistakes":["Путать he и his: he — он, his — его.","Забывать заглавную букву в I.","Использовать they для одного предмета без причины в простом базовом упражнении; сначала закрепи обычное множественное число."],"practice":"Замени выделенные слова местоимениями: Anna is kind. Tom is at school. My parents are at home. The dog is small. My brother and I play football. Затем составь по одному предложению с I, you, he, she, it, we, they.","answers":"Anna → she; Tom → he; my parents → they; the dog → it; my brother and I → we."},"Числа и даты":{"theory":"Количественные числительные отвечают на вопрос «сколько?» (one, two, three), порядковые — «который по счёту?» (first, second, third). Числа нужны для возраста, цены, времени, номера телефона и дат. Возраст в английском выражают конструкцией be + число years old, а не глаголом have.","formation":"1–12: one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve. Десятки: twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. Составные числа: twenty-one, thirty-five (через дефис). Порядковые: first, second, third; далее обычно добавляется -th: fourth, fifth, sixth. Особые написания: ninth, twelfth, twentieth.","when":"Возраст: I am fifteen years old. Дата: the fifth of May (британский вариант) или May fifth (американский вариант). В датах обычно используется порядковое числительное. Для номеров телефонов цифры часто называют по одной.","examples":["I have two sisters. — У меня две сестры.","He is fourteen years old. — Ему четырнадцать лет.","Today is the first of June. — Сегодня первое июня.","My birthday is on the twenty-third of April. — Мой день рождения двадцать третьего апреля.","There are thirty students in the class. — В классе тридцать учеников."],"mistakes":["Говорить I have 15 years вместо I am 15 years old.","Путать forty и fourty: правильно forty.","Использовать количественное число в порядковой дате: обычно the second, а не the two."],"practice":"Запиши словами числа 14, 30, 42, 58, 100. Запиши порядковые 1-й, 2-й, 3-й, 5-й, 20-й. Переведи: «Мне пятнадцать лет», «Сегодня третье марта».","answers":"fourteen; thirty; forty-two; fifty-eight; one hundred. first; second; third; fifth; twentieth. I am fifteen years old. Today is the third of March."},"Глагол to be":{"theory":"To be — особый глагол со значениями «быть», «являться», «находиться». В русском настоящем времени связка часто опускается («Я ученик»), но в английском она обязательна: I am a student. Форма зависит от подлежащего: am используется только с I, is — с he/she/it и одним предметом, are — с you/we/they и множественным числом.","formation":"Утверждение: подлежащее + am/is/are + остальная часть. Отрицание: подлежащее + am not/isn't/aren't + ... Вопрос: Am/Is/Are + подлежащее + ...? Краткие ответы: Yes, I am. / No, he isn't. Нельзя ставить do/does вместе с to be в обычном вопросе: Are you ready?, а не Do you are ready?","when":"To be нужен для описания личности, профессии, состояния, возраста, местоположения и характеристик: She is a doctor; I am tired; They are at home. Перед профессией в единственном числе обычно нужен артикль: He is a teacher.","examples":["I am fourteen. — Мне четырнадцать лет.","She is not tired. — Она не устала.","Are they at school? — Они в школе?","The books are on the table. — Книги на столе.","Is he your friend? — Он твой друг?"],"mistakes":["Пропускать am/is/are: I happy — ошибка; I am happy — верно.","Ставить is с they: They are.","Добавлять do в вопрос с to be: Are you...?"],"practice":"Вставь am/is/are: My friends ___ kind. I ___ at home. The weather ___ cold. Сделай отрицание She is ready и вопрос They are students.","answers":"are; am; is. She isn't ready. Are they students?"},"Present Simple":{"theory":"Present Simple описывает привычки, повторяющиеся действия, факты, постоянные состояния и расписания. Это не время действия «прямо сейчас». Частые маркеры: always, usually, often, sometimes, rarely, never, every day, on Mondays. Смысл предложения помогает выбрать время, а маркер служит подсказкой.","formation":"Утверждение: I/you/we/they + V1; he/she/it + V1-s/es. Окончание -es часто добавляется после -s, -sh, -ch, -x, -o: watches, goes. Согласная + y меняется на -ies: study → studies; гласная + y: play → plays. Отрицание: don't/doesn't + V1. Вопрос: Do/Does + подлежащее + V1? После does/doesn't окончание -s исчезает.","when":"Для привычки: I get up at seven. Для факта: Water boils at 100°C. Для расписания: The lesson starts at nine. Наречия частоты обычно стоят перед смысловым глаголом (I usually walk), но после to be (She is always polite).","examples":["He works every day. — Он работает каждый день.","We don't watch TV in the morning. — Мы не смотрим телевизор утром.","Does she speak Italian? — Она говорит по-итальянски?","My train leaves at six. — Мой поезд отправляется в шесть.","I never drink coffee. — Я никогда не пью кофе."],"mistakes":["Does she likes? — неверно; правильно Does she like?","He don't — неверно; правильно He doesn't.","Ставить usually в любое место: обычно I usually study, но I am usually busy."],"practice":"Поставь глагол: She (study) English. They (not play) tennis. ___ he (like) music? Переведи: «Я обычно завтракаю дома».","answers":"She studies English. They don't play tennis. Does he like music? I usually have breakfast at home."},"Артикли a, an, the":{"theory":"Артикль — определитель существительного. A/an говорят об одном исчисляемом предмете, который упоминается впервые или не является конкретным. The указывает на конкретный, уже известный или единственный в данной ситуации предмет. Иногда перед существительным артикль не нужен (нулевой артикль), например при общем значении множественного числа и неисчисляемых существительных.","formation":"A ставится перед согласным звуком: a book, a university (начальный звук /j/). An — перед гласным звуком: an apple, an hour (h не произносится). The используется с конкретным предметом: I saw a dog. The dog was black. A/an не употребляются с множественным числом и неисчисляемыми существительными.","when":"Первое упоминание: I bought a bag. Повторное упоминание: The bag is blue. Уникальные объекты: the sun, the Moon. Общее значение: Dogs are friendly; I like music. Выбор a/an определяется звуком, а не первой буквой.","examples":["She has a cat. The cat is white. — У неё есть кошка. Эта кошка белая.","I ate an apple. — Я съел яблоко.","He studies at a university. — Он учится в университете.","The Earth goes around the Sun. — Земля вращается вокруг Солнца.","I like books. — Я люблю книги (вообще)."],"mistakes":["Выбирать an только потому, что слово начинается с гласной буквы: a university.","Ставить a перед множественным числом: a books — ошибка.","Забывать, что the часто нужен при повторном упоминании конкретного предмета."],"practice":"Вставь a/an/the или оставь пропуск: ___ apple; ___ book (первое упоминание); I saw a film. ___ film was funny; ___ water is important (в общем значении).","answers":"an apple; a book; The film; Water is important (без артикля)."},"Притяжательные местоимения":{"theory":"Притяжательные слова показывают принадлежность. Есть две группы: притяжательные прилагательные перед существительным (my, your, his, her, its, our, their) и самостоятельные формы (mine, yours, his, hers, ours, theirs), которые заменяют сочетание «прилагательное + существительное».","formation":"my → mine; your → yours; his → his; her → hers; our → ours; their → theirs. Перед существительным: This is my book. Самостоятельно: This book is mine. После притяжательного прилагательного не ставь артикль: my the book — неверно.","when":"Используй my/your и другие формы, когда называешь сам предмет: her phone, their house. Используй mine/yours, если предмет уже понятен из контекста: This phone is hers. Its — притяжательная форма для предмета/животного; it's — сокращение it is или it has.","examples":["This is my brother. — Это мой брат.","Our classroom is big. — Наш класс большой.","That red bag is hers. — Та красная сумка её.","Their house is near ours. — Их дом рядом с нашим.","The dog is eating its food. — Собака ест свою еду."],"mistakes":["Путать your и you're (you are).","Путать its и it's.","Говорить mine book: перед существительным нужно my book."],"practice":"Выбери форму: This is (my/mine) pen. The blue car is (their/theirs). (Her/Hers) brother is kind. Перепиши: This is our house → This house is ...","answers":"my; theirs; Her; This house is ours."},"There is / There are":{"theory":"Конструкции There is/There are вводят информацию о том, что что-то существует или находится в определённом месте. По-русски часто переводятся как «есть», «находится», «имеется». Выбор зависит от существительного после конструкции: один предмет или неисчисляемое слово — is; множественное число — are.","formation":"Утверждение: There is + единственное число/неисчисляемое; There are + множественное число. Отрицание: There isn't / There aren't. Вопрос: Is there + ...? / Are there + ...? Слова some часто встречаются в утверждении, any — в вопросах и отрицаниях: There are some chairs; Are there any chairs?","when":"Используй конструкцию, когда впервые сообщаешь о наличии предмета или описываешь место: There is a park near my house. Если предмет уже является темой предложения, часто удобнее обычное подлежащее: The park is beautiful.","examples":["There is a lamp on the desk. — На столе есть лампа.","There are two shops here. — Здесь есть два магазина.","There isn't any milk. — Молока нет.","Are there any questions? — Есть вопросы?","There is some water in the bottle. — В бутылке есть вода."],"mistakes":["There is two books — ошибка; нужно There are two books.","Путать Is there...? и Does there...? — в этой конструкции используется is/are.","Забывать согласование с существительным."],"practice":"Выбери is/are: There ___ a computer. There ___ three windows. Сделай вопрос из There is a bank near here. Составь отрицание There are some apples.","answers":"is; are. Is there a bank near here? There aren't any apples."},"Past Simple":{"theory":"Past Simple описывает действие, которое произошло и завершилось в прошлом. Часто указывается конкретный момент или период: yesterday, last week, in 2022, two hours ago. У правильных глаголов прошедшая форма образуется окончанием -ed, у неправильных форму нужно запоминать (go—went, see—saw).","formation":"Утверждение: подлежащее + V2. Отрицание: didn't + V1. Вопрос: Did + подлежащее + V1? После did/didn't используется начальная форма: Did you go? — не Did you went? Глагол to be имеет was (I/he/she/it) и were (you/we/they); с ним did не используется.","when":"Используй Past Simple, если время завершено: I visited Rome last year. В последовательности событий: I got up, had breakfast and went to school. Если говоришь о прошлом опыте без точного времени и важна связь с настоящим, может потребоваться Present Perfect.","examples":["We watched a film yesterday. — Мы смотрели фильм вчера.","She went to school by bus. — Она поехала в школу на автобусе.","I didn't see him. — Я его не видел.","Did they arrive on time? — Они прибыли вовремя?","He was tired, but we were ready. — Он устал, но мы были готовы."],"mistakes":["Did you went? — неверно; Did you go?","Didn't played — неверно; didn't play.","Путать was и were."],"practice":"Поставь в Past Simple: buy, visit, study, go, have. Исправь: Did she watched TV? / They didn't came. Переведи: «Я видел его вчера».","answers":"bought, visited, studied, went, had. Did she watch TV? They didn't come. I saw him yesterday."},"Future Simple":{"theory":"Future Simple с will используется для прогнозов, обещаний, предложений помощи и решений, принятых в момент разговора. Это не единственный способ говорить о будущем: планы и договорённости часто выражают конструкцией be going to или Present Continuous, но здесь сначала изучаем will.","formation":"Утверждение: подлежащее + will + V1. Отрицание: will not (won't) + V1. Вопрос: Will + подлежащее + V1? Форма will одинакова со всеми лицами. После will не добавляется -s и не используется to: She will come, а не She will comes/to come.","when":"Прогноз: I think it will rain. Обещание: I will help you. Спонтанное решение: The phone is ringing — I'll answer it. Вежливое предложение: Will I carry your bag? (в зависимости от контекста).","examples":["I will call you tonight. — Я позвоню тебе сегодня вечером.","She won't forget. — Она не забудет.","Will they join us? — Они присоединятся к нам?","I think our team will win. — Думаю, наша команда победит.","Don't worry, I'll help. — Не волнуйся, я помогу."],"mistakes":["После will ставить to: will to go — неверно.","Добавлять -s: he will works — неверно.","Использовать will в обеих частях обычного First Conditional: If it will rain... — обычно неверно."],"practice":"Сделай отрицание: He will come. Составь вопрос из You will help me. Переведи: «Я думаю, завтра будет холодно».","answers":"He won't come. Will you help me? I think it will be cold tomorrow."},"Present Continuous":{"theory":"Present Continuous показывает действие, которое происходит сейчас, вокруг текущего момента или временно в этот период. Также его используют для договорённостей на ближайшее будущее. В отличие от Present Simple, здесь важно течение действия, а не привычка.","formation":"Формула: am/is/are + глагол-ing. Отрицание: am not/isn't/aren't + V-ing. Вопрос: Am/Is/Are + подлежащее + V-ing? Правила -ing: work—working; make—making (конечная e исчезает); sit—sitting (иногда удваивается согласная); lie—lying.","when":"Now, right now, at the moment часто указывают на действие сейчас. This week/these days могут обозначать временный период. Некоторые глаголы состояния обычно не употребляются в Continuous в обычном значении: know, believe, like, need, understand.","examples":["I am doing my homework now. — Я сейчас делаю домашнюю работу.","She is staying with her aunt this week. — На этой неделе она живёт у тёти.","Are you listening to me? — Ты меня слушаешь?","They aren't playing outside. — Они не играют на улице.","We are meeting Tom tomorrow. — Завтра мы встречаемся с Томом."],"mistakes":["Забывать am/is/are: I reading — неверно.","Добавлять -ing после doesn't: He isn't play — неверно; He isn't playing.","Использовать Continuous с know в обычном значении: I know the answer."],"practice":"Поставь в Present Continuous: I (write), he (run), they (study), she (make). Исправь: She watching TV. Переведи: «Мы сейчас учимся».","answers":"am writing; is running; are studying; is making. She is watching TV. We are studying now."},"Сравнительная и превосходная степени":{"theory":"Сравнительная степень показывает различие между двумя объектами: taller than — выше, чем. Превосходная выделяет один объект среди группы: the tallest — самый высокий. Способ образования зависит от длины и окончания прилагательного; есть исключения, которые нужно запомнить.","formation":"Короткие прилагательные: small—smaller—the smallest. Если слово заканчивается на -e, добавь -r/-st: nice—nicer—the nicest. Согласная + y: happy—happier—the happiest. Короткая гласная + согласная иногда удваивает последнюю согласную: big—bigger—the biggest. Длинные прилагательные: more interesting / the most interesting. Исключения: good—better—the best; bad—worse—the worst.","when":"В сравнении обычно используется than: My bag is heavier than yours. Перед превосходной степенью обычно ставится the: This is the most useful rule. Для равенства используется as + adjective + as: Tom is as tall as Ben.","examples":["This room is bigger than that one. — Эта комната больше той.","English is more difficult than I expected. — Английский сложнее, чем я ожидал.","It is the best day of the week. — Это лучший день недели.","My phone is as old as yours. — Мой телефон такой же старый, как твой."],"mistakes":["Говорить more taller — двойное образование степени.","Забывать than после сравнительной степени, когда сравниваются два объекта.","Не ставить the перед обычной превосходной степенью."],"practice":"Образуй три формы: small, happy, big, interesting, good, bad. Закончи: My room is ___ (quiet) than yours. This is ___ (good) answer.","answers":"smaller/smallest; happier/happiest; bigger/biggest; more interesting/the most interesting; better/the best; worse/the worst. quieter; the best."},"Модальные глаголы can, must, should":{"theory":"Модальные глаголы добавляют к основному глаголу значение: способность, разрешение, обязанность или совет. Сам модальный глагол не меняется по лицам: I can, she can, they can. После него ставится смысловой глагол в начальной форме без to.","formation":"Can — умение/возможность; отрицание cannot/can't; вопрос Can you...? Must — сильная обязанность или необходимость; отрицание mustn't означает запрет. Should — совет; отрицание shouldn't означает «не следует». Формула: subject + modal + V1. Вопрос: modal + subject + V1?","when":"Can you swim? — умеешь ли ты плавать. You must wear a seat belt — правило/обязанность. You should revise this topic — совет. Важно: mustn't = нельзя (запрещено), а don't have to = не обязательно; это разные значения.","examples":["She can speak English. — Она умеет говорить по-английски.","You must stop here. — Ты должен остановиться здесь.","You shouldn't eat too quickly. — Не следует есть слишком быстро.","Can I open the window? — Можно открыть окно?","You don't have to come early. — Тебе необязательно приходить рано."],"mistakes":["Добавлять to: can to swim — неверно.","Добавлять -s: he cans — неверно.","Путать mustn't (запрещено) и don't have to (нет необходимости)."],"practice":"Выбери can/must/should: You ___ be quiet in the library (правило). I ___ swim (умение). You ___ see a doctor if you feel unwell (совет). Переведи: «Тебе необязательно спешить».","answers":"must; can; should. You don't have to hurry."},"Present Perfect":{"theory":"Present Perfect связывает прошлое с настоящим. Мы не просто сообщаем, когда произошло действие, а говорим о результате сейчас, жизненном опыте или периоде, который продолжается до настоящего. Например, I have lost my key означает, что ключ потерян и это важно сейчас. Если названо конкретное завершённое время (yesterday, in 2020), обычно нужен Past Simple.","formation":"Утверждение: subject + have/has + V3. Have используется с I/you/we/they, has — с he/she/it. Отрицание: haven't/hasn't + V3. Вопрос: Have/Has + subject + V3? V3 — третья форма глагола: work—worked—worked; go—went—gone; see—saw—seen.","when":"Опыт: Have you ever visited Rome? Результат: She has broken her phone (телефон сейчас сломан). Недавнее действие: I've just finished. Already — уже; yet — ещё/уже в вопросах и отрицаниях; never — никогда; ever — когда-либо. Since + начальная точка (since Monday), for + длительность (for two years).","examples":["I have already done my homework. — Я уже сделал домашнюю работу.","He has never flown by plane. — Он никогда не летал на самолёте.","Have you seen this film yet? — Ты уже посмотрел этот фильм?","We have lived here for three years. — Мы живём здесь три года.","She has just arrived. — Она только что приехала."],"mistakes":["Ставить вторую форму вместо третьей: have went — неверно; have gone.","Использовать did вместе с Present Perfect: Did you ever been? — неверно; Have you ever been?","Ставить since с длительностью: since three years — неверно; for three years."],"practice":"Поставь в Present Perfect: She (write) a letter. They (not finish) yet. ___ you ever (eat) sushi? Выбери since/for: ___ 2021; ___ two months.","answers":"She has written a letter. They haven't finished yet. Have you ever eaten sushi? since 2021; for two months."},"Present Perfect vs Past Simple":{"theory":"Оба времени описывают прошлое, но выбираются по смыслу. Past Simple помещает событие в завершённый момент прошлого: yesterday, last year, in 2020, two days ago. Present Perfect связывает прошлое с настоящим: опыт к настоящему моменту, актуальный результат или период, который ещё не закончился.","formation":"Past Simple: V2; отрицание didn't + V1; вопрос Did + subject + V1? Present Perfect: have/has + V3; отрицание haven't/hasn't + V3; вопрос Have/Has + subject + V3? Сравни: Did you see it yesterday? — конкретное прошлое; Have you ever seen it? — жизненный опыт.","when":"Если есть конкретная дата/завершённый период — выбирай Past Simple. Если спрашиваешь об опыте без указания точного времени — Present Perfect. Today/this week могут сочетаться с Present Perfect, если период ещё продолжается; если говорящий рассматривает его как завершённый, возможен Past Simple в соответствующем контексте.","examples":["I bought this phone yesterday. — Я купил этот телефон вчера.","I have bought a new phone. — Я купил новый телефон (важен результат).","She went to Paris in 2022. — Она ездила в Париж в 2022 году.","She has been to Paris twice. — Она была в Париже дважды."],"mistakes":["Использовать Present Perfect с yesterday или last year.","Считать, что Present Perfect всегда переводится настоящим временем: перевод зависит от контекста.","Путать V2 и V3 у неправильных глаголов."],"practice":"Выбери время: I ___ (meet) him last Monday. We ___ never ___ (try) this dish. She ___ (finish) the task an hour ago. ___ you ever ___ (see) snow?","answers":"I met him last Monday. We have never tried this dish. She finished the task an hour ago. Have you ever seen snow?"},"Past Continuous":{"theory":"Past Continuous показывает процесс, который продолжался в определённый момент прошлого. Часто он создаёт фон, на котором произошло короткое событие в Past Simple: I was reading when he called. Длительное действие — was reading; короткое событие — called.","formation":"Утверждение: subject + was/were + V-ing. Was — I/he/she/it; were — you/we/they. Отрицание: wasn't/weren't + V-ing. Вопрос: Was/Were + subject + V-ing? Правила написания -ing такие же, как в Present Continuous.","when":"At 7 pm yesterday указывает на конкретный момент процесса. While часто вводит длительное действие: While I was cooking, he was studying. When часто вводит событие, которое произошло на фоне процесса: I was walking when it started to rain. Это полезная схема, но смысл важнее одного слова-маркера.","examples":["At nine, I was doing my homework. — В девять я делал домашнюю работу.","She was sleeping when I called. — Она спала, когда я позвонил.","They weren't listening. — Они не слушали.","Were you waiting for me? — Ты ждал меня?","While we were walking, it started to snow. — Пока мы шли, начался снег."],"mistakes":["Использовать was/were без -ing для процесса: I was read — неверно.","Ставить was с they: нужно were.","Считать, что любое предложение с when автоматически требует Past Simple в обеих частях."],"practice":"Поставь в Past Continuous: I (read) at 8. They (play) football. She (cook) when I (arrive). Сделай вопрос: You were sleeping.","answers":"I was reading at 8. They were playing football. She was cooking when I arrived. Were you sleeping?"},"First Conditional":{"theory":"First Conditional описывает реальное или вполне возможное условие в будущем и его вероятный результат. Мы не говорим, что событие точно произойдёт; мы показываем зависимость: если условие выполнится, будет результат.","formation":"Основная схема: If + Present Simple, will + V1. В части с if обычно используется Present Simple, хотя речь о будущем; will ставится в главной части. Если главная часть стоит первой, запятая обычно не нужна: I will call you if I have time. Вместо will могут использоваться can, may или повелительное наклонение, если это подходит по смыслу.","when":"Используй First Conditional для прогнозов и планов, зависящих от условия: If it rains, we'll stay at home. Unless означает if not: Unless you hurry, you'll be late. После unless также обычно не добавляют отрицание второй раз.","examples":["If I study, I will pass the test. — Если я буду заниматься, я сдам тест.","If she is late, we will start without her. — Если она опоздает, мы начнём без неё.","I'll help you if I have time. — Я помогу тебе, если у меня будет время.","Unless you practise, you won't improve. — Если ты не будешь практиковаться, ты не улучшишь результат."],"mistakes":["If it will rain — обычно неверно; If it rains.","Забывать запятую, когда придаточная часть с if стоит первой.","Путать First Conditional (реальная возможность) с Second Conditional (воображаемая/маловероятная ситуация)."],"practice":"Закончи: If I have time, ...; If it is cold, ...; If we miss the bus, ... Исправь: If he will call, I will answer. Перепиши с unless: If you don't hurry, you'll miss the train.","answers":"Возможные ответы: If I have time, I will read. If it is cold, I will wear a coat. If we miss the bus, we will take a taxi. Исправление: If he calls, I will answer. Unless you hurry, you'll miss the train."}};
+Object.assign(deepLessons,{"Present Perfect Continuous": {"theory": "Показывает действие, которое началось в прошлом и продолжается до настоящего момента либо недавно завершилось, оставив заметный результат.", "formation": "have/has been + V-ing. В вопросе have/has ставится перед подлежащим; в отрицании добавляется not. For и since указывают длительность и начальную точку.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["I have been studying for two hours. — Я занимаюсь уже два часа.", "Has she been working here long? — Она давно здесь работает."], "mistakes": ["Не путай с Present Perfect Simple: Continuous подчёркивает процесс, Simple — результат или факт."], "practice": "Составь 5 предложений о занятиях, которые продолжаются с утра или начались несколько лет назад. Исправь: I am learning English since September.", "answers": "I have been learning English since September. Возможны разные ответы."}, "Past Perfect и Past Perfect Continuous": {"theory": "Past Perfect показывает действие, завершившееся до другого момента в прошлом. Past Perfect Continuous подчёркивает длительность процесса до того момента.", "formation": "Past Perfect: had + V3. Past Perfect Continuous: had been + V-ing. Используй их, когда важно ясно показать порядок двух прошлых событий.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["The train had left before we arrived. — Поезд ушёл до нашего приезда.", "She had been waiting for an hour when I called. — Она ждала уже час, когда я позвонил."], "mistakes": ["Не ставь Past Perfect автоматически для любого прошлого события: он нужен, когда есть более поздняя точка отсчёта в прошлом."], "practice": "Объедини пары: I finished dinner. Then he arrived. / They worked for years. Then they moved.", "answers": "I had finished dinner before he arrived. / They had been working for years before they moved."}, "Second и Third Conditional": {"theory": "Условные предложения помогают обсуждать воображаемые ситуации, маловероятные варианты и альтернативное прошлое.", "formation": "Second: If + Past Simple, would + V1. Third: If + Past Perfect, would have + V3. Смешанные типы связывают прошлое условие с настоящим результатом.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["If I had more time, I would travel. — Если бы у меня было больше времени, я бы путешествовал.", "If we had left earlier, we would have caught the bus. — Если бы мы вышли раньше, мы бы успели на автобус."], "mistakes": ["Не используй would в части с if в стандартных условных конструкциях."], "practice": "Напиши три Second Conditional и три Third Conditional о вымышленных ситуациях.", "answers": "Пример: If I knew the answer, I would tell you. / If I had studied, I would have passed."}, "Passive Voice: расширенные формы": {"theory": "Пассивный залог выдвигает на первый план действие или объект, а не исполнителя. Он часто встречается в новостях, инструкциях и академических текстах.", "formation": "Форма be меняется по времени, основной глагол стоит в V3: is made, was built, has been completed, will be announced. Исполнитель вводится через by, если он важен.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["The bridge is being repaired. — Мост сейчас ремонтируют.", "The results have been published. — Результаты опубликованы."], "mistakes": ["Не забывай согласовать be с подлежащим и временем; не всякий глагол естественно употребляется в пассиве."], "practice": "Преобразуй: People speak English worldwide. They have cancelled the meeting. Someone is repairing the road.", "answers": "English is spoken worldwide. The meeting has been cancelled. The road is being repaired."}, "Reported Speech и reporting verbs": {"theory": "Косвенная речь передаёт содержание чужих слов без дословного цитирования. Важно менять местоимения, указатели времени и иногда время глагола.", "formation": "После said можно использовать that; после told нужен адресат. Reporting verbs: admit, deny, suggest, warn, recommend + подходящая грамматическая конструкция.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["“I am tired,” she said. → She said (that) she was tired.", "He warned us not to touch it. — Он предупредил нас, чтобы мы не трогали это."], "mistakes": ["Не делай механический сдвиг времени, если факт всё ещё актуален или является общеизвестной истиной."], "practice": "Передай косвенно: “I will call tomorrow.” “Don’t be late.” “You should revise this chapter.”", "answers": "She said she would call the next day. He told me not to be late. She recommended revising that chapter."}, "Модальные глаголы: deduction и speculation": {"theory": "Модальные конструкции выражают уверенность, вероятность, предположение и вывод о настоящем или прошлом.", "formation": "must + V1 — почти уверенный вывод; might/may/could — возможность; can’t — невозможность. О прошлом: must/might/could/can’t + have + V3.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["She must be at home. — Должно быть, она дома.", "They might have missed the train. — Возможно, они опоздали на поезд."], "mistakes": ["Mustn’t означает запрет, а не отсутствие необходимости; для этого используй don’t have to."], "practice": "Выбери степень уверенности: The lights are off. They ___ be asleep. He ___ have forgotten; I am not sure.", "answers": "They must/might be asleep; he might have forgotten."}, "Gerund и Infinitive: смысловые различия": {"theory": "После разных глаголов используются герундий или инфинитив. Иногда выбор меняет смысл: remember doing и remember to do.", "formation": "Enjoy, avoid, suggest + V-ing. Decide, hope, plan + to-infinitive. Stop doing = прекратить действие; stop to do = остановиться, чтобы выполнить другое действие.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["I remember meeting her. — Я помню, как встретил её.", "Remember to lock the door. — Не забудь запереть дверь."], "mistakes": ["Не пытайся переводить конструкцию слово в слово; запоминай модель вместе с глаголом."], "practice": "Составь пары предложений с stop, remember, try и regret, показывая различие значений.", "answers": "Примеры: He stopped smoking. / He stopped to smoke. I remembered calling her. / I remembered to call her."}, "Relative clauses и сокращённые определения": {"theory": "Придаточные определительные уточняют существительное. Ограничительные clauses необходимы для смысла, дополнительные отделяются запятыми.", "formation": "Who — люди, which — предметы, that — люди/предметы в ограничительных clauses, whose — принадлежность, where — место. Причастные обороты позволяют сократить придаточные.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["The book that you gave me is useful. — Книга, которую ты мне дал, полезна.", "Students living abroad often learn quickly. — Студенты, живущие за границей, часто быстро учатся."], "mistakes": ["В дополнительных clauses обычно нельзя использовать that; не опускай местоимение, если оно является подлежащим."], "practice": "Объедини: I met a woman. She works at the university. The car is mine. It is parked outside.", "answers": "I met a woman who works at the university. The car that is parked outside is mine."}, "Связность текста и аргументация": {"theory": "Связный текст строится вокруг ясной позиции, логичных абзацев и переходов. Аргумент нужно подкреплять объяснением и примером.", "formation": "Структура абзаца: topic sentence → explanation → evidence/example → mini-conclusion. Используй however, moreover, consequently, whereas, nevertheless с учётом логической связи.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["Although online learning is flexible, it requires self-discipline. — Хотя онлайн-обучение гибкое, оно требует самодисциплины."], "mistakes": ["Не начинай каждый абзац одинаковыми связками; не используй moreover, если следующая мысль не добавляет аргумент."], "practice": "Напиши абзац 120–150 слов: Should schools use more digital materials? Дай тезис, два аргумента и пример.", "answers": "Самопроверка: ясный тезис, логичные связки, пример, заключительное предложение, отсутствие повторов."}, "Чтение: inference и attitude": {"theory": "На уровне B2 важно понимать не только факты, но и отношение автора, скрытые предположения, тон и значение слов по контексту.", "formation": "Перед чтением просмотри заголовок и структуру. При втором чтении отмечай тезис, доказательства, контраргументы и слова-маркеры отношения.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["The writer appears sceptical about the proposal. — Автор, по-видимому, скептически относится к предложению."], "mistakes": ["Не путай мнение автора с цитируемой позицией другого человека."], "practice": "Прочитай любой короткий англоязычный текст и выпиши: main idea, author’s attitude, two supporting details, one inference.", "answers": "Ответ должен опираться на конкретные слова или факты текста."}, "Аудирование и конспектирование": {"theory": "Аудирование включает понимание общей идеи, конкретных деталей, отношения говорящего и структуры разговора.", "formation": "Первое прослушивание — тема и цель. Второе — ключевые детали. Записывай смысловые слова, сокращения и связи, а не каждое слово.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["The speaker contrasts two approaches. — Говорящий противопоставляет два подхода."], "mistakes": ["Не останавливай запись после каждого незнакомого слова: сначала восстанови общий смысл."], "practice": "Прослушай учебный подкаст 3–5 минут. Запиши 5 ключевых идей и устно перескажи их за 60 секунд.", "answers": "Проверь, что пересказ сохраняет главную мысль и не добавляет выдуманных деталей."}, "Письмо: formal email и essay": {"theory": "Формальный стиль требует ясной цели, вежливого тона, абзацной структуры и точной лексики. Эссе должно отвечать на вопрос и показывать ход рассуждения.", "formation": "Email: greeting, purpose, details, request/action, closing. Essay: introduction, body paragraphs, conclusion. Избегай разговорных сокращений и сленга.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["I am writing to enquire about... — Я пишу, чтобы узнать о...", "It could be argued that... — Можно утверждать, что..."], "mistakes": ["Не перегружай письмо чрезмерно сложными словами; точность важнее показной сложности."], "practice": "Напиши формальное письмо 150–180 слов с просьбой уточнить условия курса. Затем составь план эссе на тему public transport.", "answers": "Проверь адресата, цель, абзацы, вежливые формулы, грамматику и лимит слов."}, "Инверсия для усиления смысла": {"theory": "Инверсия меняет обычный порядок слов для акцента. Она часто встречается в формальном стиле, выступлениях и литературном языке.", "formation": "После отрицательных или ограничительных выражений в начале предложения вспомогательный глагол ставится перед подлежащим: Never have I seen...; Rarely do we...; Not only did he..., but he also...", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["Rarely do we encounter such dedication. — Редко мы встречаем такую преданность делу.", "Not until later did I understand. — Лишь позднее я понял."], "mistakes": ["Не используй инверсию без соответствующего триггера; после Not only инверсия нужна в первой части."], "practice": "Перепиши с инверсией: I had never heard such a story. We rarely see this. She not only won but also broke the record.", "answers": "Never had I heard such a story. Rarely do we see this. Not only did she win, but she also broke the record."}, "Cleft sentences и emphasis": {"theory": "Расщеплённые предложения выделяют важную часть сообщения и помогают управлять фокусом информации.", "formation": "It-cleft: It was John who called. What-cleft: What I need is more time. Используй конструкцию, когда нужно противопоставить или уточнить элемент.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["What matters most is consistency. — Самое важное — последовательность.", "It was the timing that caused the problem. — Именно время стало причиной проблемы."], "mistakes": ["Не используй cleft sentence в каждом предложении: это средство акцента, а не базовый порядок слов."], "practice": "Сделай акцент на подчёркнутой информации: Anna solved the problem (not Mark). I need more practice (not more theory).", "answers": "It was Anna who solved the problem. What I need is more practice."}, "Сложные условные конструкции и инверсия": {"theory": "Продвинутые условные конструкции позволяют выражать сожаление, гипотезы и формальные условия без if.", "formation": "Had + subject + V3 = If subject had V3. Were + subject + to-infinitive — гипотетическая ситуация. Should + subject + V1 — формальное маловероятное условие.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["Had I known, I would have helped. — Если бы я знал, я бы помог.", "Should you need assistance, contact us. — Если вам понадобится помощь, свяжитесь с нами."], "mistakes": ["Не смешивай времена: форма должна соответствовать смыслу условия и результата."], "practice": "Перефразируй без if: If you should have questions, call us. If I had known, I would have acted differently.", "answers": "Should you have questions, call us. Had I known, I would have acted differently."}, "Hedging: осторожные формулировки": {"theory": "В академической и профессиональной речи часто нужно избегать категоричных утверждений. Hedging показывает степень уверенности и ограничивает масштаб вывода.", "formation": "Используй may, might, appears to, tends to, is likely to, arguably, to some extent, the evidence suggests. Выбирай формулировку по силе доказательств.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["The findings suggest a possible link. — Результаты указывают на возможную связь.", "This may partly explain the difference. — Это отчасти может объяснять различие."], "mistakes": ["Не делай утверждение категоричным, если данные показывают лишь корреляцию или ограниченный результат."], "practice": "Смягчи: This proves that the method is best. Everyone agrees. The policy will fail.", "answers": "The evidence suggests that the method may be effective. Many people appear to agree. The policy could face difficulties."}, "Коллокации, идиомы и регистр": {"theory": "Естественная речь строится не только из отдельных слов, но и из устойчивых сочетаний. Важно различать нейтральный, разговорный и формальный регистр.", "formation": "Учи словосочетания: pose a threat, reach a conclusion, draw attention, considerable impact, deeply concerned. Записывай пример и типичный контекст.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["The decision had a significant impact. — Решение оказало значительное влияние.", "We need to draw a distinction. — Нам нужно провести различие."], "mistakes": ["Не заменяй каждое простое слово редким синонимом: сочетание должно быть естественным."], "practice": "Найди в статье 10 коллокаций, определи регистр и составь с пятью собственные предложения.", "answers": "Самопроверка: сочетание звучит естественно, соответствует контексту и регистру."}, "Академическое письмо и synthesis": {"theory": "На C1 нужно объединять информацию из нескольких источников, сопоставлять позиции и формулировать самостоятельный вывод.", "formation": "Сгруппируй источники по идеям, а не пересказывай по очереди. Различай agreement, contrast, limitation и implication. Перефразируй, сохраняя точность.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["Taken together, these findings indicate... — В совокупности эти результаты указывают...", "By contrast, the second study highlights... — В отличие от этого, второе исследование подчёркивает..."], "mistakes": ["Не выдавай мнение автора источника за собственное доказательство; отделяй данные от интерпретации."], "practice": "Возьми две короткие статьи на одну тему. Напиши synthesis 180–220 слов: общая идея, различия, ограничения, собственный вывод.", "answers": "Проверь точность пересказа, ссылки на источники, связность и независимый вывод."}, "Устная речь: презентация и дискуссия": {"theory": "Продвинутый говорящий умеет структурировать выступление, уточнять тезисы, реагировать на возражения и переформулировать мысль.", "formation": "Открой выступление целью и планом, обозначь переходы, приведи пример, подведи итог. Для дискуссии используй формулы уточнения, частичного согласия и аргументированного несогласия.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["I take your point; however... — Я понимаю вашу мысль, однако...", "Let me put that another way. — Позвольте выразить это иначе."], "mistakes": ["Не перебивай и не превращай дискуссию в набор заученных фраз; отвечай именно на довод собеседника."], "practice": "Подготовь 3-минутную презентацию о технологии, которая меняет образование. Затем запиши ответы на три возможных возражения.", "answers": "Оцени ясность структуры, темп, точность словаря, примеры и ответы на вопросы."}, "Понимание оттенков значения и прагматика": {"theory": "На C1 важно понимать импликацию, иронию, эвфемизм, степень прямоты и то, как контекст меняет смысл выражения.", "formation": "Сравни нейтральные и маркированные варианты: cheap / inexpensive; stubborn / determined; slim / slender. Учитывай намерение говорящего и ситуацию.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["That is an interesting choice. — Это интересный выбор (в зависимости от интонации может быть нейтрально или иронично)."], "mistakes": ["Не делай вывод только по словарному значению: интонация, отношения и ситуация меняют прагматический смысл."], "practice": "Возьми диалог из фильма или интервью и найди три реплики, где буквальный смысл отличается от намерения говорящего. Объясни контекст.", "answers": "Ответ включает реплику, контекст, предполагаемое намерение и объяснение."}, "Редактирование и точность стиля": {"theory": "Продвинутый уровень требует уметь редактировать собственный текст: убирать повторы, двусмысленность, лишние слова и логические разрывы.", "formation": "Проверь текст в четыре прохода: смысл и логика; абзацы и связки; грамматика и словоупотребление; орфография и пунктуация.", "when": "Используй эту тему в речи и письме, когда нужно точно передать время, степень уверенности, отношение автора или логическую связь между идеями.", "examples": ["The proposal is not without merit. — У предложения есть свои достоинства."], "mistakes": ["Не редактируй только отдельные ошибки: сначала проверь, действительно ли текст отвечает задаче."], "practice": "Напиши 180 слов на тему remote work, затем сократи текст на 15% без потери смысла и объясни пять правок.", "answers": "Хорошая редактура делает текст точнее и яснее, а не просто сложнее."}});
+
+// Расширенная программа B2–C1: грамматика, чтение, письмо, аудирование и говорение.
+lessons.push(...[{"level": "B2", "title": "Present Perfect Continuous", "text": "Показывает действие, которое началось в прошлом и продолжается до настоящего момента либо недавно завершилось, оставив заметный результат.", "rules": ["have/has been + V-ing. В вопросе have/has ставится перед подлежащим; в отрицании добавляется not. For и since указывают длительность и начальную точку."], "examples": ["I have been studying for two hours. — Я занимаюсь уже два часа.", "Has she been working here long? — Она давно здесь работает."], "classwork": "Составь 5 предложений о занятиях, которые продолжаются с утра или начались несколько лет назад. Исправь: I am learning English since September.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Past Perfect и Past Perfect Continuous", "text": "Past Perfect показывает действие, завершившееся до другого момента в прошлом. Past Perfect Continuous подчёркивает длительность процесса до того момента.", "rules": ["Past Perfect: had + V3. Past Perfect Continuous: had been + V-ing. Используй их, когда важно ясно показать порядок двух прошлых событий."], "examples": ["The train had left before we arrived. — Поезд ушёл до нашего приезда.", "She had been waiting for an hour when I called. — Она ждала уже час, когда я позвонил."], "classwork": "Объедини пары: I finished dinner. Then he arrived. / They worked for years. Then they moved.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Second и Third Conditional", "text": "Условные предложения помогают обсуждать воображаемые ситуации, маловероятные варианты и альтернативное прошлое.", "rules": ["Second: If + Past Simple, would + V1. Third: If + Past Perfect, would have + V3. Смешанные типы связывают прошлое условие с настоящим результатом."], "examples": ["If I had more time, I would travel. — Если бы у меня было больше времени, я бы путешествовал.", "If we had left earlier, we would have caught the bus. — Если бы мы вышли раньше, мы бы успели на автобус."], "classwork": "Напиши три Second Conditional и три Third Conditional о вымышленных ситуациях.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Passive Voice: расширенные формы", "text": "Пассивный залог выдвигает на первый план действие или объект, а не исполнителя. Он часто встречается в новостях, инструкциях и академических текстах.", "rules": ["Форма be меняется по времени, основной глагол стоит в V3: is made, was built, has been completed, will be announced. Исполнитель вводится через by, если он важен."], "examples": ["The bridge is being repaired. — Мост сейчас ремонтируют.", "The results have been published. — Результаты опубликованы."], "classwork": "Преобразуй: People speak English worldwide. They have cancelled the meeting. Someone is repairing the road.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Reported Speech и reporting verbs", "text": "Косвенная речь передаёт содержание чужих слов без дословного цитирования. Важно менять местоимения, указатели времени и иногда время глагола.", "rules": ["После said можно использовать that; после told нужен адресат. Reporting verbs: admit, deny, suggest, warn, recommend + подходящая грамматическая конструкция."], "examples": ["“I am tired,” she said. → She said (that) she was tired.", "He warned us not to touch it. — Он предупредил нас, чтобы мы не трогали это."], "classwork": "Передай косвенно: “I will call tomorrow.” “Don’t be late.” “You should revise this chapter.”", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Модальные глаголы: deduction и speculation", "text": "Модальные конструкции выражают уверенность, вероятность, предположение и вывод о настоящем или прошлом.", "rules": ["must + V1 — почти уверенный вывод; might/may/could — возможность; can’t — невозможность. О прошлом: must/might/could/can’t + have + V3."], "examples": ["She must be at home. — Должно быть, она дома.", "They might have missed the train. — Возможно, они опоздали на поезд."], "classwork": "Выбери степень уверенности: The lights are off. They ___ be asleep. He ___ have forgotten; I am not sure.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Gerund и Infinitive: смысловые различия", "text": "После разных глаголов используются герундий или инфинитив. Иногда выбор меняет смысл: remember doing и remember to do.", "rules": ["Enjoy, avoid, suggest + V-ing. Decide, hope, plan + to-infinitive. Stop doing = прекратить действие; stop to do = остановиться, чтобы выполнить другое действие."], "examples": ["I remember meeting her. — Я помню, как встретил её.", "Remember to lock the door. — Не забудь запереть дверь."], "classwork": "Составь пары предложений с stop, remember, try и regret, показывая различие значений.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Relative clauses и сокращённые определения", "text": "Придаточные определительные уточняют существительное. Ограничительные clauses необходимы для смысла, дополнительные отделяются запятыми.", "rules": ["Who — люди, which — предметы, that — люди/предметы в ограничительных clauses, whose — принадлежность, where — место. Причастные обороты позволяют сократить придаточные."], "examples": ["The book that you gave me is useful. — Книга, которую ты мне дал, полезна.", "Students living abroad often learn quickly. — Студенты, живущие за границей, часто быстро учатся."], "classwork": "Объедини: I met a woman. She works at the university. The car is mine. It is parked outside.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Связность текста и аргументация", "text": "Связный текст строится вокруг ясной позиции, логичных абзацев и переходов. Аргумент нужно подкреплять объяснением и примером.", "rules": ["Структура абзаца: topic sentence → explanation → evidence/example → mini-conclusion. Используй however, moreover, consequently, whereas, nevertheless с учётом логической связи."], "examples": ["Although online learning is flexible, it requires self-discipline. — Хотя онлайн-обучение гибкое, оно требует самодисциплины."], "classwork": "Напиши абзац 120–150 слов: Should schools use more digital materials? Дай тезис, два аргумента и пример.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Чтение: inference и attitude", "text": "На уровне B2 важно понимать не только факты, но и отношение автора, скрытые предположения, тон и значение слов по контексту.", "rules": ["Перед чтением просмотри заголовок и структуру. При втором чтении отмечай тезис, доказательства, контраргументы и слова-маркеры отношения."], "examples": ["The writer appears sceptical about the proposal. — Автор, по-видимому, скептически относится к предложению."], "classwork": "Прочитай любой короткий англоязычный текст и выпиши: main idea, author’s attitude, two supporting details, one inference.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Аудирование и конспектирование", "text": "Аудирование включает понимание общей идеи, конкретных деталей, отношения говорящего и структуры разговора.", "rules": ["Первое прослушивание — тема и цель. Второе — ключевые детали. Записывай смысловые слова, сокращения и связи, а не каждое слово."], "examples": ["The speaker contrasts two approaches. — Говорящий противопоставляет два подхода."], "classwork": "Прослушай учебный подкаст 3–5 минут. Запиши 5 ключевых идей и устно перескажи их за 60 секунд.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "B2", "title": "Письмо: formal email и essay", "text": "Формальный стиль требует ясной цели, вежливого тона, абзацной структуры и точной лексики. Эссе должно отвечать на вопрос и показывать ход рассуждения.", "rules": ["Email: greeting, purpose, details, request/action, closing. Essay: introduction, body paragraphs, conclusion. Избегай разговорных сокращений и сленга."], "examples": ["I am writing to enquire about... — Я пишу, чтобы узнать о...", "It could be argued that... — Можно утверждать, что..."], "classwork": "Напиши формальное письмо 150–180 слов с просьбой уточнить условия курса. Затем составь план эссе на тему public transport.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Инверсия для усиления смысла", "text": "Инверсия меняет обычный порядок слов для акцента. Она часто встречается в формальном стиле, выступлениях и литературном языке.", "rules": ["После отрицательных или ограничительных выражений в начале предложения вспомогательный глагол ставится перед подлежащим: Never have I seen...; Rarely do we...; Not only did he..., but he also..."], "examples": ["Rarely do we encounter such dedication. — Редко мы встречаем такую преданность делу.", "Not until later did I understand. — Лишь позднее я понял."], "classwork": "Перепиши с инверсией: I had never heard such a story. We rarely see this. She not only won but also broke the record.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Cleft sentences и emphasis", "text": "Расщеплённые предложения выделяют важную часть сообщения и помогают управлять фокусом информации.", "rules": ["It-cleft: It was John who called. What-cleft: What I need is more time. Используй конструкцию, когда нужно противопоставить или уточнить элемент."], "examples": ["What matters most is consistency. — Самое важное — последовательность.", "It was the timing that caused the problem. — Именно время стало причиной проблемы."], "classwork": "Сделай акцент на подчёркнутой информации: Anna solved the problem (not Mark). I need more practice (not more theory).", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Сложные условные конструкции и инверсия", "text": "Продвинутые условные конструкции позволяют выражать сожаление, гипотезы и формальные условия без if.", "rules": ["Had + subject + V3 = If subject had V3. Were + subject + to-infinitive — гипотетическая ситуация. Should + subject + V1 — формальное маловероятное условие."], "examples": ["Had I known, I would have helped. — Если бы я знал, я бы помог.", "Should you need assistance, contact us. — Если вам понадобится помощь, свяжитесь с нами."], "classwork": "Перефразируй без if: If you should have questions, call us. If I had known, I would have acted differently.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Hedging: осторожные формулировки", "text": "В академической и профессиональной речи часто нужно избегать категоричных утверждений. Hedging показывает степень уверенности и ограничивает масштаб вывода.", "rules": ["Используй may, might, appears to, tends to, is likely to, arguably, to some extent, the evidence suggests. Выбирай формулировку по силе доказательств."], "examples": ["The findings suggest a possible link. — Результаты указывают на возможную связь.", "This may partly explain the difference. — Это отчасти может объяснять различие."], "classwork": "Смягчи: This proves that the method is best. Everyone agrees. The policy will fail.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Коллокации, идиомы и регистр", "text": "Естественная речь строится не только из отдельных слов, но и из устойчивых сочетаний. Важно различать нейтральный, разговорный и формальный регистр.", "rules": ["Учи словосочетания: pose a threat, reach a conclusion, draw attention, considerable impact, deeply concerned. Записывай пример и типичный контекст."], "examples": ["The decision had a significant impact. — Решение оказало значительное влияние.", "We need to draw a distinction. — Нам нужно провести различие."], "classwork": "Найди в статье 10 коллокаций, определи регистр и составь с пятью собственные предложения.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Академическое письмо и synthesis", "text": "На C1 нужно объединять информацию из нескольких источников, сопоставлять позиции и формулировать самостоятельный вывод.", "rules": ["Сгруппируй источники по идеям, а не пересказывай по очереди. Различай agreement, contrast, limitation и implication. Перефразируй, сохраняя точность."], "examples": ["Taken together, these findings indicate... — В совокупности эти результаты указывают...", "By contrast, the second study highlights... — В отличие от этого, второе исследование подчёркивает..."], "classwork": "Возьми две короткие статьи на одну тему. Напиши synthesis 180–220 слов: общая идея, различия, ограничения, собственный вывод.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Устная речь: презентация и дискуссия", "text": "Продвинутый говорящий умеет структурировать выступление, уточнять тезисы, реагировать на возражения и переформулировать мысль.", "rules": ["Открой выступление целью и планом, обозначь переходы, приведи пример, подведи итог. Для дискуссии используй формулы уточнения, частичного согласия и аргументированного несогласия."], "examples": ["I take your point; however... — Я понимаю вашу мысль, однако...", "Let me put that another way. — Позвольте выразить это иначе."], "classwork": "Подготовь 3-минутную презентацию о технологии, которая меняет образование. Затем запиши ответы на три возможных возражения.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Понимание оттенков значения и прагматика", "text": "На C1 важно понимать импликацию, иронию, эвфемизм, степень прямоты и то, как контекст меняет смысл выражения.", "rules": ["Сравни нейтральные и маркированные варианты: cheap / inexpensive; stubborn / determined; slim / slender. Учитывай намерение говорящего и ситуацию."], "examples": ["That is an interesting choice. — Это интересный выбор (в зависимости от интонации может быть нейтрально или иронично)."], "classwork": "Возьми диалог из фильма или интервью и найди три реплики, где буквальный смысл отличается от намерения говорящего. Объясни контекст.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}, {"level": "C1", "title": "Редактирование и точность стиля", "text": "Продвинутый уровень требует уметь редактировать собственный текст: убирать повторы, двусмысленность, лишние слова и логические разрывы.", "rules": ["Проверь текст в четыре прохода: смысл и логика; абзацы и связки; грамматика и словоупотребление; орфография и пунктуация."], "examples": ["The proposal is not without merit. — У предложения есть свои достоинства."], "classwork": "Напиши 180 слов на тему remote work, затем сократи текст на 15% без потери смысла и объясни пять правок.", "home": "Выполни письменную часть, повтори примеры вслух и проверь ответы по конспекту."}]);
+lessons.forEach(l=>{if(l.level==='A0')l.level='A1';});
+
+// Превращаем расширенные конспекты B1–C1 в полноценные уроки с навигацией.
+const lessonTitles=new Set(lessons.map(l=>l.title));
+Object.keys(deepLessons).forEach((title)=>{
+ if(lessonTitles.has(title)) return;
+ const d=deepLessons[title]||{};
+ const full=(title+' '+(d.theory||'')+' '+(d.formation||'')).toLowerCase();
+ const level=/c1|академическ|synthesis|hedging|прагматик|инверси|cleft|редактирован|оттенк|регистр/.test(full)?'C1':(/b2|passive|reported|relative|conditional|gerund|аудирован|аргументац|formal email|inference|collocation/.test(full)?'B2':'B1');
+ lessons.push({level,title,text:d.theory||'Изучи тему и обрати внимание на форму, значение и контекст употребления.',rules:[d.formation||'Разбери структуру конструкции и запиши собственную схему.',...(d.mistakes||[])],examples:d.examples||[],classwork:d.practice||'Составь собственные примеры и объясни выбор грамматической формы.',home:'Повтори конспект. Составь 8 собственных примеров, напиши короткий текст с новой конструкцией и проверь типичные ошибки.'});
+ lessonTitles.add(title);
+});
+// Дополнительные практические уроки, чтобы каждый уровень включал не только грамматику.
+const extendedLessons=[
+ {level:'B1',title:'Фразовые глаголы в контексте',text:'Фразовые глаголы состоят из глагола и частицы или предлога. Их значение часто нельзя вывести простым сложением частей. Учить их нужно в контексте и вместе с типичной грамматической моделью.',rules:['give up — отказаться / бросить; look after — заботиться; find out — выяснить; put off — отложить.','Некоторые фразовые глаголы разделяются: turn the TV off / turn off the TV. С местоимением объект обычно ставится между частями: turn it off.','Запоминай не отдельный перевод, а сочетание и пример.'],examples:['I had to give up the idea. — Мне пришлось отказаться от этой идеи.','Could you look after my bag? — Не мог бы ты присмотреть за моей сумкой?','We found out what had happened. — Мы выяснили, что произошло.'],classwork:'Вставь: put ___ the meeting; look ___ a younger brother; find ___ the truth. Затем составь по одному предложению с каждым глаголом.',home:'Выучи 12 фразовых глаголов и напиши короткую историю на 100–120 слов, используя минимум шесть.'},
+ {level:'B1',title:'Косвенные вопросы и вежливость',text:'Косвенный вопрос звучит мягче прямого. После вводной части порядок слов становится прямым: подлежащее + сказуемое. В косвенных вопросах yes/no используется if или whether.',rules:['Прямой: Where is the station? Косвенный: Could you tell me where the station is?','Не используй инверсию после вводной фразы: Do you know where he lives?','Для вежливой просьбы подойдут Could you tell me…, Would you mind telling me…'],examples:['Do you know what time it starts? — Ты знаешь, во сколько это начинается?','Could you explain how this works? — Не могли бы вы объяснить, как это работает?'],classwork:'Преобразуй пять прямых вопросов в косвенные: Where does she work? When did they arrive? Is the shop open?',home:'Составь диалог в туристическом информационном центре из 10 реплик, используя пять косвенных вопросов.'},
+ {level:'B1',title:'Словообразование: приставки и суффиксы',text:'Словообразование помогает узнавать незнакомые слова и расширять словарь. Приставки часто меняют значение, а суффиксы могут менять часть речи.',rules:['un-, in-, im-, dis- часто образуют отрицание: fair → unfair, possible → impossible.','-ness и -ment образуют существительные: kind → kindness, develop → development.','-ful и -less образуют прилагательные: useful, careless. Проверяй написание и сочетаемость.'],examples:['The instructions were unclear. — Инструкции были неясными.','Her kindness impressed everyone. — Её доброта произвела на всех впечатление.'],classwork:'Образуй новые слова от: possible, agree, develop, care, improve, honest. Определи часть речи.',home:'Сделай таблицу из 20 словообразовательных семейств и напиши 10 предложений с производными словами.'},
+ {level:'B2',title:'Инверсия и усиление аргумента',text:'Инверсия используется для акцента, особенно после отрицательных и ограничительных выражений. Она характерна для формального письма и подготовленной речи.',rules:['Never / Rarely / Seldom + auxiliary + subject + verb.','Not only + auxiliary + subject + verb, but …','Only after / Only when / Not until также могут вызывать инверсию.'],examples:['Rarely have I encountered such a clear explanation. — Редко мне встречалось такое ясное объяснение.','Only after the meeting did we understand the risks. — Только после встречи мы поняли риски.'],classwork:'Перепиши с инверсией: I had never seen this; We rarely receive feedback; She understood only later.',home:'Напиши аргументированный абзац на 150 слов и естественно используй две конструкции с инверсией.'},
+ {level:'B2',title:'Согласование времён и последовательность событий',text:'В сложном рассказе важно показать, какое событие произошло раньше, какое длилось в тот момент и какое стало результатом. Выбор времени помогает читателю восстановить хронологию.',rules:['Past Simple — основная последовательность событий.','Past Continuous — фон или процесс в конкретный момент.','Past Perfect — событие, которое произошло до другой точки в прошлом.'],examples:['I was walking home when it started to rain. — Я шёл домой, когда начался дождь.','She had left before I arrived. — Она ушла до моего приезда.'],classwork:'Напиши историю из 8 предложений, используя все три времени. Подчеркни маркеры последовательности.',home:'Напиши рассказ 180 слов о неожиданном событии и объясни, почему выбрал каждое время.'},
+ {level:'B2',title:'Лексическая точность и оттенки синонимов',text:'Синонимы редко полностью взаимозаменяемы. Они отличаются оттенком, эмоциональной окраской, типичной сочетаемостью и формальностью.',rules:['big — нейтральное; substantial — значительный, более формальное; huge — очень большой, экспрессивное.','say, claim, argue, point out передают разные способы высказывания.','Проверяй коллокации: make a decision, reach an agreement, raise an issue.'],examples:['The study provides substantial evidence. — Исследование предоставляет весомые доказательства.','She pointed out a serious flaw. — Она указала на серьёзный недостаток.'],classwork:'Подбери точный вариант в 8 предложениях и объясни, почему другие синонимы не подходят.',home:'Составь словарь из 25 синонимических групп с пометками register, connotation и collocation.'},
+ {level:'C1',title:'Академическая лексика и точность формулировок',text:'На C1 важно выбирать слова не по принципу сложности, а по точности. Академическая лексика помогает описывать причины, ограничения, тенденции и степень доказанности.',rules:['distinguish between — различать; account for — объяснять/составлять долю; underpin — лежать в основе.','Смягчай выводы, если доказательства ограничены: appears to, is likely to, the findings suggest.','Избегай неоправданно категоричных слов such as always, proves, undoubtedly, если источник этого не подтверждает.'],examples:['The findings appear to support this assumption. — Результаты, по-видимому, подтверждают это предположение.','Several factors may account for the discrepancy. — Несколько факторов могут объяснять расхождение.'],classwork:'Перепиши пять категоричных утверждений в академическом стиле, сохранив смысл и указав степень уверенности.',home:'Напиши аналитический текст 220–260 слов, используй 12 академических выражений и подчеркни hedging.'},
+ {level:'C1',title:'Сложные связки и логическая структура',text:'Продвинутый текст должен показывать точные отношения между идеями: уступку, следствие, условие, уточнение, ограничение и противопоставление.',rules:['Уступка: notwithstanding, albeit, even though.','Следствие: consequently, hence, thereby.','Уточнение и ограничение: more precisely, to the extent that, insofar as.','Не ставь связку только ради сложности: она должна точно описывать логическую связь.'],examples:['The proposal is promising, albeit costly. — Предложение перспективно, хотя и дорого.','The sample was limited; hence, the findings should be interpreted cautiously. — Выборка была ограниченной, поэтому результаты следует трактовать осторожно.'],classwork:'Соедини 10 пар предложений разными логическими связками. Для каждой объясни тип связи.',home:'Напиши эссе 250 слов, используя не менее восьми разных связок без повторов и логических ошибок.'},
+ {level:'C1',title:'Критическое чтение и оценка источников',text:'Критическое чтение требует отделять факт от мнения, оценивать качество доказательств, замечать пропущенные предпосылки и проверять, насколько вывод следует из данных.',rules:['Определи тезис, тип доказательств, источник и возможную заинтересованность автора.','Различай correlation и causation: связь не доказывает причинность.','Оцени размер выборки, ограничения метода и альтернативные объяснения.'],examples:['The article provides evidence for an association, but not necessarily for causation. — Статья показывает связь, но не обязательно причинность.','The conclusion seems stronger than the evidence allows. — Вывод кажется более категоричным, чем позволяют доказательства.'],classwork:'Возьми короткую статью и оцени тезис, доказательства, ограничения и одно альтернативное объяснение.',home:'Сравни две публикации на одну тему и напиши критический обзор 200–250 слов.'},
+ {level:'C2',title:'Тонкие смысловые оттенки и точность выражения',text:'На уровне C2 важно передавать не только основную мысль, но и степень уверенности, дистанцию, иронию, оценку и скрытые предпосылки. Выбор слова зависит от контекста, адресата и цели высказывания.',rules:['Различай близкие по смыслу слова по сочетаемости и регистру: plausible, tenable, convincing, compelling.','Используй осторожные формулировки, когда вывод не абсолютен: arguably, conceivably, not necessarily.','Проверяй, не меняет ли выбранный синоним эмоциональную окраску или степень категоричности.'],examples:['The proposal is defensible, though not entirely compelling. — Предложение можно обосновать, хотя оно не вполне убедительно.','That interpretation is plausible but by no means inevitable. — Такая интерпретация правдоподобна, но вовсе не неизбежна.'],classwork:'Перепиши 8 предложений, меняя степень уверенности и эмоциональную окраску без потери точности.',home:'Подготовь мини-эссе на 250–300 слов, используя 12 точных оценочных формулировок и объясни выбор пяти из них.'},
+ {level:'C2',title:'Идиомы, аллюзии и культурные отсылки',text:'Продвинутое понимание языка включает распознавание устойчивых выражений, культурных намёков и аллюзий. Их значение часто нельзя вывести из отдельных слов.',rules:['Изучай идиому в контексте и фиксируй типичную ситуацию употребления.','Различай нейтральные выражения, разговорные идиомы и устаревшие обороты.','Не переноси идиому дословно в формальный текст, если она нарушает стиль.'],examples:['The remark opened a can of worms. — Это замечание породило целый ряд проблем.','She alluded to the issue without spelling it out. — Она намекнула на проблему, не говоря о ней прямо.'],classwork:'Найди значение 10 идиом в контексте и замени каждую нейтральным выражением.',home:'Напиши диалог и формальный пересказ того же диалога, уместно используя пять идиом.'},
+ {level:'C2',title:'Риторика и убедительная аргументация',text:'На C2 аргументация должна быть логичной, гибкой и адаптированной к аудитории. Важно учитывать контраргументы, ограничения тезиса и силу доказательств.',rules:['Строй аргумент: тезис, основание, доказательство, оговорка и вывод.','Представляй сильную версию противоположной позиции, а не упрощённую.','Используй риторические вопросы и параллельные конструкции умеренно и осознанно.'],examples:['Admittedly, the evidence is limited; nevertheless, the pattern warrants further scrutiny. — Признавая ограниченность доказательств, всё же стоит внимательнее изучить эту закономерность.','The issue is not whether change is possible, but how it can be achieved responsibly. — Вопрос не в том, возможны ли изменения, а в том, как осуществить их ответственно.'],classwork:'Составь аргумент за и против одного тезиса, затем объедини их в сбалансированное заключение.',home:'Напиши эссе 300–350 слов с контраргументом, оговоркой и обоснованным выводом.'},
+ {level:'C2',title:'Сложный синтаксис и стилистическая вариативность',text:'Сложный синтаксис помогает управлять темпом, акцентом и логикой текста. На высоком уровне нужно выбирать структуру ради ясности, а не ради демонстрации сложности.',rules:['Чередуй короткие и развёрнутые предложения, чтобы управлять ритмом.','Используй причастные и абсолютные конструкции только при ясной связи с главным предложением.','Избегай чрезмерной вложенности придаточных, если она затрудняет понимание.'],examples:['Having considered the available evidence, the panel reached a cautious conclusion. — Рассмотрев имеющиеся доказательства, комиссия пришла к осторожному выводу.','The proposal, ambitious though it may be, remains achievable. — Какой бы амбициозной ни была инициатива, она остаётся осуществимой.'],classwork:'Перестрой 6 простых предложений в более гибкие конструкции, сохранив ясность.',home:'Отредактируй текст на 250 слов: измени ритм, разнообразь синтаксис и объясни пять правок.'},
+ {level:'C2',title:'Редактирование и устранение стилистических ошибок',text:'Редактирование на C2 включает проверку логики, регистра, точности, связности и естественности. Грамматически верное предложение всё ещё может звучать неестественно.',rules:['Проверяй сочетаемость слов, избыточность, двусмысленность и неоправданные повторы.','Соблюдай единый регистр и тон на протяжении текста.','Сокращай формулировку, если дополнительное слово не добавляет смысла.'],examples:['Original: The reason is because the figures increased. Better: The figures increased because… — Устраняй избыточность.','The results are broadly consistent with earlier findings. — Результаты в целом согласуются с предыдущими выводами.'],classwork:'Отредактируй абзац с повторами, канцеляризмами, двусмысленностью и нарушением регистра.',home:'Напиши текст 300 слов, затем выполни две редакторские версии: на ясность и на стиль.'},
+ {level:'C2',title:'Перевод сложных текстов и передача подтекста',text:'Качественный перевод передаёт смысл, тон, прагматику и культурный контекст, а не механически повторяет структуру оригинала.',rules:['Определи адресата, цель, жанр и регистр исходного текста.','Передавай идиомы функциональным эквивалентом, если буквальный перевод не работает.','Сохраняй неоднозначность оригинала, если она намеренная и значимая.'],examples:['He was less than enthusiastic. — Он был, мягко говоря, не в восторге.','The statement leaves room for interpretation. — Формулировка допускает разные толкования.'],classwork:'Переведи 5 фраз с иронией, смягчением или намеренной неоднозначностью и обоснуй решения.',home:'Переведи текст 180–220 слов, затем составь комментарий о пяти сложных переводческих решениях.'},
+ {level:'C2',title:'Понимание быстрой речи и разных акцентов',text:'На C2 важно понимать естественную речь в разных темпах и регистрах, включая редукцию звуков, смену темы, перебивания и неявные смыслы.',rules:['Отслеживай смысловые группы, ударение и интонацию, а не пытайся распознать каждое слово отдельно.','Различай акцентные особенности и индивидуальную манеру речи.','По контексту восстанавливай пропущенные элементы, но проверяй гипотезы по дальнейшей речи.'],examples:['I would have, but… — Я бы сделал, но… (незавершённая мысль зависит от контекста).','You might want to reconsider that. — Возможно, тебе стоит это пересмотреть (часто мягкая критика).'],classwork:'Прослушай короткое интервью без субтитров, выдели тезис, позицию говорящего и три подразумеваемых смысла.',home:'Сделай конспект 5–7-минутного выступления и напиши краткое резюме с оценкой позиции автора.'},
+ {level:'C2',title:'Исследовательское и профессиональное письмо',text:'Письмо C2 требует самостоятельно выбирать жанр, структуру и регистр: аналитическая записка, экспертное заключение, обзор или сложная деловая переписка.',rules:['Формулируй цель и ожидаемое действие адресата в начале.','Разделяй подтверждённые данные, интерпретации и рекомендации.','Используй точные заголовки, логические переходы и компактные выводы.'],examples:['The available data point to a sustained shift, although the underlying causes remain uncertain. — Имеющиеся данные указывают на устойчивый сдвиг, хотя его причины остаются неясными.','This memorandum outlines the principal risks and proposes proportionate measures. — В этой записке изложены основные риски и предложены соразмерные меры.'],classwork:'Преобразуй неформальное сообщение в профессиональную аналитическую записку.',home:'Подготовь обзор или экспертную записку 350–450 слов с выводами, ограничениями и рекомендациями.'}
+];
+extendedLessons.forEach(l=>{if(!lessons.some(x=>x.title===l.title))lessons.push(l);});
+
+const topics=lessons.map(l=>({title:l.title,level:l.level,text:l.text,rules:l.rules,examples:l.examples}));
+let currentLesson=Math.max(0,lessons.findIndex(l=>l.level==='A1'));
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(id==='calendar')renderCalendar();
+ if(btn)btn.classList.add('active');
+}
+function renderLessons(){
+ const level=document.getElementById('levelFilter').value;
+ const list=document.getElementById('lessonList');list.innerHTML='';
+ lessons.forEach((l,i)=>{
+  if(!['A1','A2','B1','B2','C1','C2'].includes(l.level))return;
+  if(level!=='Все'&&l.level!==level)return;
+  let b=document.createElement('button');
+  b.className=i===currentLesson?'active':'';
+  b.innerHTML='<b>'+l.level+'</b> · '+l.title;
+  b.onclick=()=>openLesson(i);
+  list.appendChild(b);
+ });
+}
+function openLesson(i){
+ currentLesson=i;renderLessons();let l=lessons[i];let d=deepLessons[l.title]||{};
+ const blocks=(items,cls='rule')=>(items||[]).map(x=>'<div class="'+cls+'">'+x+'</div>').join('');
+ document.getElementById('lessonContent').innerHTML=`
+ <span class="tag">${l.level} · УРОК ${i+1} ИЗ ${lessons.length}</span><h2>${l.title}</h2>
+ <div class="lesson-section"><h3>📘 1. Подробный конспект</h3><p>${d.theory||l.text}</p></div>
+ <div class="lesson-section"><h3>🧩 2. Как строится правило</h3><p>${d.formation||''}</p>${blocks(l.rules)}</div>
+ <div class="lesson-section"><h3>🎯 3. Когда и зачем использовать</h3><p>${d.when||''}</p></div>
+ <div class="lesson-section"><h3>💬 4. Примеры с переводом</h3>${blocks(d.examples||l.examples,'example')}</div>
+ <div class="lesson-section"><h3>⚠️ 5. Типичные ошибки</h3>${blocks(d.mistakes||[])}</div>
+ <div class="lesson-section"><h3>✏️ 6. Классная работа</h3><div class="rule">${d.practice||l.classwork}</div></div>
+ <details class="lesson-section answer-box"><summary>Показать ответы для самопроверки</summary><p>${d.answers||'Проверь ответы по правилам урока.'}</p></details>
+ <div class="lesson-section"><h3>🏠 7. Домашнее задание</h3><div class="rule">${l.home}</div></div>
+ <div class="lesson-nav"><button class="btn" onclick="openLesson(${Math.max(0,i-1)})" ${i===0?'disabled':''}>← Предыдущий урок</button><button class="btn primary" onclick="openLesson(${Math.min(lessons.length-1,i+1)})" ${i===lessons.length-1?'disabled':''}>Следующий урок →</button></div>`;
+}
+
+function filterLessons(level){
+ showPage('lessons',document.querySelectorAll('nav button')[1]);
+ document.getElementById('levelFilter').value=level;
+ renderLessons();
+ let i=lessons.findIndex(x=>x.level===level);
+ if(i>=0)openLesson(i);
+}
+function renderTopics(){
+ let q=document.getElementById('topicSearch').value.toLowerCase();
+ let box=document.getElementById('topicCards');box.innerHTML='';
+ topics.filter(t=>(t.title+' '+t.level+' '+t.text).toLowerCase().includes(q)).forEach(t=>{
+  let d=document.createElement('div');d.className='card';
+  d.innerHTML='<span class="tag">'+t.level+'</span><h3>'+t.title+'</h3><p class="muted">'+t.text.slice(0,110)+'...</p>';
+  d.onclick=()=>document.getElementById('topicDetail').innerHTML=
+  '<span class="tag">'+t.level+'</span><h2>'+t.title+'</h2><p>'+t.text+'</p><h3>Правила</h3>'+t.rules.map(x=>'<div class="rule">'+x+'</div>').join('')+'<h3>Примеры</h3>'+t.examples.map(x=>'<div class="example">'+x+'</div>').join('');
+  box.appendChild(d);
+ });
+}
+
+const words=[
+["hello","привет","A0","Базовые слова"],["goodbye","до свидания","A0","Базовые слова"],["please","пожалуйста","A0","Базовые слова"],["thank you","спасибо","A0","Базовые слова"],["yes","да","A0","Базовые слова"],["no","нет","A0","Базовые слова"],["name","имя","A0","Базовые слова"],["friend","друг","A0","Базовые слова"],["family","семья","A0","Семья"],["mother","мама","A0","Семья"],["father","папа","A0","Семья"],["sister","сестра","A0","Семья"],["brother","брат","A0","Семья"],["water","вода","A0","Еда"],["bread","хлеб","A0","Еда"],["apple","яблоко","A0","Еда"],["milk","молоко","A0","Еда"],["house","дом","A0","Дом"],["room","комната","A0","Дом"],["door","дверь","A0","Дом"],["cat","кошка","A0","Животные"],["dog","собака","A0","Животные"],
+["always","всегда","A1","Базовые слова"],["sometimes","иногда","A1","Базовые слова"],["usually","обычно","A1","Базовые слова"],["beautiful","красивый","A1","Базовые слова"],["important","важный","A1","Базовые слова"],["parents","родители","A1","Семья"],["daughter","дочь","A1","Семья"],["husband","муж","A1","Семья"],["breakfast","завтрак","A1","Еда"],["vegetables","овощи","A1","Еда"],["kitchen","кухня","A1","Дом"],["window","окно","A1","Дом"],["bedroom","спальня","A1","Дом"],["school","школа","A1","Работа и учёба"],["teacher","учитель","A1","Работа и учёба"],["student","ученик","A1","Работа и учёба"],
+["journey","путешествие","A2","Путешествия"],["ticket","билет","A2","Путешествия"],["airport","аэропорт","A2","Путешествия"],["luggage","багаж","A2","Путешествия"],["weather","погода","A2","Базовые слова"],["experience","опыт","A2","Базовые слова"],["advice","совет","A2","Общение"],["conversation","разговор","A2","Общение"],["homework","домашняя работа","A2","Работа и учёба"],["subject","предмет","A2","Работа и учёба"],["station","станция","A2","Путешествия"],["museum","музей","A2","Город"],["neighbourhood","район","A2","Город"],["discover","обнаружить","A2","Глаголы"],["decide","решать","A2","Глаголы"],
+["achievement","достижение","B1","Работа и учёба"],["opportunity","возможность","B1","Работа и учёба"],["improve","улучшать","B1","Работа и учёба"],["relationship","отношения","B1","Общение"],["confident","уверенный","B1","Чувства"],["disappointed","разочарованный","B1","Чувства"],["although","хотя","B1","Общение"],["however","однако","B1","Общение"],["environment","окружающая среда","B1","Природа"],["reliable","надёжный","B1","Базовые слова"],["opinion","мнение","B1","Общение"],["responsibility","ответственность","B1","Работа и учёба"],["achieve","достигать","B1","Глаголы"],["consider","рассматривать","B1","Глаголы"],["suggest","предлагать","B1","Глаголы"]
+];
+const extraWordData = `day|день|A0|Повседневная жизнь
+week|неделя|A0|Повседневная жизнь
+month|месяц|A0|Повседневная жизнь
+year|год|A0|Повседневная жизнь
+morning|утро|A0|Повседневная жизнь
+afternoon|день|A0|Повседневная жизнь
+evening|вечер|A0|Повседневная жизнь
+night|ночь|A0|Повседневная жизнь
+today|сегодня|A1|Повседневная жизнь
+tomorrow|завтра|A1|Повседневная жизнь
+yesterday|вчера|A1|Повседневная жизнь
+minute|минута|A1|Повседневная жизнь
+hour|час|A1|Повседневная жизнь
+early|рано|A1|Повседневная жизнь
+late|поздно|A1|Повседневная жизнь
+soon|скоро|A1|Повседневная жизнь
+now|сейчас|A1|Повседневная жизнь
+before|до|A1|Повседневная жизнь
+after|после|A1|Повседневная жизнь
+again|снова|A1|Повседневная жизнь
+first|первый|A1|Повседневная жизнь
+last|последний|A1|Повседневная жизнь
+next|следующий|A1|Повседневная жизнь
+always|всегда|A2|Повседневная жизнь
+often|часто|A2|Повседневная жизнь
+rarely|редко|A2|Повседневная жизнь
+never|никогда|A2|Повседневная жизнь
+already|уже|A2|Повседневная жизнь
+still|всё ещё|A2|Повседневная жизнь
+perhaps|возможно|A2|Повседневная жизнь
+maybe|может быть|A2|Повседневная жизнь
+usually|обычно|A2|Повседневная жизнь
+quickly|быстро|A2|Повседневная жизнь
+slowly|медленно|A2|Повседневная жизнь
+together|вместе|A2|Повседневная жизнь
+alone|один|A2|Повседневная жизнь
+ready|готовый|A2|Повседневная жизнь
+busy|занятый|A2|Повседневная жизнь
+free|свободный|A2|Повседневная жизнь
+easy|лёгкий|A2|Повседневная жизнь
+difficult|трудный|B1|Повседневная жизнь
+possible|возможный|B1|Повседневная жизнь
+different|разный|B1|Повседневная жизнь
+same|тот же|B1|Повседневная жизнь
+another|другой|B1|Повседневная жизнь
+enough|достаточно|B1|Повседневная жизнь
+almost|почти|B1|Повседневная жизнь
+especially|особенно|B1|Повседневная жизнь
+finally|наконец|B1|Повседневная жизнь
+person|человек|A0|Люди и отношения
+people|люди|A0|Люди и отношения
+man|мужчина|A0|Люди и отношения
+woman|женщина|A0|Люди и отношения
+child|ребёнок|A0|Люди и отношения
+children|дети|A0|Люди и отношения
+adult|взрослый|A0|Люди и отношения
+parent|родитель|A0|Люди и отношения
+son|сын|A1|Люди и отношения
+daughter|дочь|A1|Люди и отношения
+husband|муж|A1|Люди и отношения
+wife|жена|A1|Люди и отношения
+grandmother|бабушка|A1|Люди и отношения
+grandfather|дедушка|A1|Люди и отношения
+cousin|двоюродный брат или сестра|A1|Люди и отношения
+uncle|дядя|A1|Люди и отношения
+aunt|тётя|A1|Люди и отношения
+neighbour|сосед|A1|Люди и отношения
+guest|гость|A1|Люди и отношения
+host|хозяин|A1|Люди и отношения
+colleague|коллега|A1|Люди и отношения
+classmate|одноклассник|A1|Люди и отношения
+partner|партнёр|A1|Люди и отношения
+team|команда|A2|Люди и отношения
+leader|лидер|A2|Люди и отношения
+member|участник|A2|Люди и отношения
+stranger|незнакомец|A2|Люди и отношения
+customer|покупатель|A2|Люди и отношения
+owner|владелец|A2|Люди и отношения
+citizen|гражданин|A2|Люди и отношения
+community|сообщество|A2|Люди и отношения
+character|характер|A2|Люди и отношения
+behaviour|поведение|A2|Люди и отношения
+honest|честный|A2|Люди и отношения
+polite|вежливый|A2|Люди и отношения
+kind|добрый|A2|Люди и отношения
+helpful|готовый помочь|A2|Люди и отношения
+friendly|дружелюбный|A2|Люди и отношения
+patient|терпеливый|A2|Люди и отношения
+quiet|тихий|A2|Люди и отношения
+shy|застенчивый|B1|Люди и отношения
+clever|умный|B1|Люди и отношения
+wise|мудрый|B1|Люди и отношения
+fair|справедливый|B1|Люди и отношения
+rude|грубый|B1|Люди и отношения
+generous|щедрый|B1|Люди и отношения
+selfish|эгоистичный|B1|Люди и отношения
+trust|доверие|B1|Люди и отношения
+respect|уважение|B1|Люди и отношения
+support|поддержка|B1|Люди и отношения
+flat|квартира|A0|Дом и быт
+apartment|квартира|A0|Дом и быт
+building|здание|A0|Дом и быт
+floor|этаж|A0|Дом и быт
+ceiling|потолок|A0|Дом и быт
+wall|стена|A0|Дом и быт
+roof|крыша|A0|Дом и быт
+stairs|лестница|A0|Дом и быт
+hall|прихожая|A1|Дом и быт
+living room|гостиная|A1|Дом и быт
+bathroom|ванная|A1|Дом и быт
+toilet|туалет|A1|Дом и быт
+garage|гараж|A1|Дом и быт
+garden|сад|A1|Дом и быт
+yard|двор|A1|Дом и быт
+furniture|мебель|A1|Дом и быт
+shelf|полка|A1|Дом и быт
+drawer|выдвижной ящик|A1|Дом и быт
+cupboard|шкафчик|A1|Дом и быт
+wardrobe|гардероб|A1|Дом и быт
+mirror|зеркало|A1|Дом и быт
+curtain|занавеска|A1|Дом и быт
+carpet|ковёр|A1|Дом и быт
+blanket|одеяло|A2|Дом и быт
+pillow|подушка|A2|Дом и быт
+sheet|простыня|A2|Дом и быт
+towel|полотенце|A2|Дом и быт
+soap|мыло|A2|Дом и быт
+brush|щётка|A2|Дом и быт
+toothbrush|зубная щётка|A2|Дом и быт
+key|ключ|A2|Дом и быт
+lock|замок|A2|Дом и быт
+light|свет|A2|Дом и быт
+lamp|лампа|A2|Дом и быт
+socket|розетка|A2|Дом и быт
+fridge|холодильник|A2|Дом и быт
+freezer|морозильник|A2|Дом и быт
+oven|духовка|A2|Дом и быт
+stove|плита|A2|Дом и быт
+washing machine|стиральная машина|A2|Дом и быт
+dishwasher|посудомоечная машина|B1|Дом и быт
+tap|кран|B1|Дом и быт
+shower|душ|B1|Дом и быт
+repair|ремонтировать|B1|Дом и быт
+clean|чистить|B1|Дом и быт
+wash|мыть|B1|Дом и быт
+tidy|убирать|B1|Дом и быт
+borrow|брать взаймы|B1|Дом и быт
+lend|давать взаймы|B1|Дом и быт
+belong|принадлежать|B1|Дом и быт
+meal|приём пищи|A0|Еда и напитки
+food|еда|A0|Еда и напитки
+dish|блюдо|A0|Еда и напитки
+menu|меню|A0|Еда и напитки
+breakfast|завтрак|A0|Еда и напитки
+lunch|обед|A0|Еда и напитки
+dinner|ужин|A0|Еда и напитки
+snack|перекус|A0|Еда и напитки
+meat|мясо|A1|Еда и напитки
+beef|говядина|A1|Еда и напитки
+pork|свинина|A1|Еда и напитки
+chicken|курица|A1|Еда и напитки
+fish|рыба|A1|Еда и напитки
+egg|яйцо|A1|Еда и напитки
+cheese|сыр|A1|Еда и напитки
+butter|масло|A1|Еда и напитки
+cream|сливки|A1|Еда и напитки
+yogurt|йогурт|A1|Еда и напитки
+rice|рис|A1|Еда и напитки
+pasta|макароны|A1|Еда и напитки
+flour|мука|A1|Еда и напитки
+sugar|сахар|A1|Еда и напитки
+salt|соль|A1|Еда и напитки
+pepper|перец|A2|Еда и напитки
+oil|масло|A2|Еда и напитки
+honey|мёд|A2|Еда и напитки
+soup|суп|A2|Еда и напитки
+salad|салат|A2|Еда и напитки
+sandwich|сэндвич|A2|Еда и напитки
+potato|картофель|A2|Еда и напитки
+tomato|помидор|A2|Еда и напитки
+onion|лук|A2|Еда и напитки
+carrot|морковь|A2|Еда и напитки
+cucumber|огурец|A2|Еда и напитки
+grape|виноград|A2|Еда и напитки
+strawberry|клубника|A2|Еда и напитки
+lemon|лимон|A2|Еда и напитки
+banana|банан|A2|Еда и напитки
+orange|апельсин|A2|Еда и напитки
+peach|персик|A2|Еда и напитки
+dessert|десерт|B1|Еда и напитки
+cake|торт|B1|Еда и напитки
+biscuit|печенье|B1|Еда и напитки
+juice|сок|B1|Еда и напитки
+tea|чай|B1|Еда и напитки
+coffee|кофе|B1|Еда и напитки
+hungry|голодный|B1|Еда и напитки
+thirsty|испытывающий жажду|B1|Еда и напитки
+delicious|вкусный|B1|Еда и напитки
+boil|варить|B1|Еда и напитки
+fry|жарить|B1|Еда и напитки
+city|город|A0|Город и транспорт
+town|небольшой город|A0|Город и транспорт
+village|деревня|A0|Город и транспорт
+street|улица|A0|Город и транспорт
+road|дорога|A0|Город и транспорт
+avenue|проспект|A0|Город и транспорт
+square|площадь|A0|Город и транспорт
+bridge|мост|A0|Город и транспорт
+crossing|переход|A1|Город и транспорт
+traffic|движение|A1|Город и транспорт
+traffic light|светофор|A1|Город и транспорт
+sidewalk|тротуар|A1|Город и транспорт
+corner|угол|A1|Город и транспорт
+centre|центр|A1|Город и транспорт
+suburb|пригород|A1|Город и транспорт
+shop|магазин|A1|Город и транспорт
+store|магазин|A1|Город и транспорт
+market|рынок|A1|Город и транспорт
+supermarket|супермаркет|A1|Город и транспорт
+pharmacy|аптека|A1|Город и транспорт
+hospital|больница|A1|Город и транспорт
+library|библиотека|A1|Город и транспорт
+cinema|кинотеатр|A1|Город и транспорт
+theatre|театр|A2|Город и транспорт
+church|церковь|A2|Город и транспорт
+police station|полицейский участок|A2|Город и транспорт
+post office|почта|A2|Город и транспорт
+bus|автобус|A2|Город и транспорт
+train|поезд|A2|Город и транспорт
+tram|трамвай|A2|Город и транспорт
+underground|метро|A2|Город и транспорт
+subway|метро|A2|Город и транспорт
+taxi|такси|A2|Город и транспорт
+bicycle|велосипед|A2|Город и транспорт
+motorcycle|мотоцикл|A2|Город и транспорт
+vehicle|транспортное средство|A2|Город и транспорт
+driver|водитель|A2|Город и транспорт
+passenger|пассажир|A2|Город и транспорт
+journey|поездка|A2|Город и транспорт
+trip|путешествие|A2|Город и транспорт
+route|маршрут|B1|Город и транспорт
+map|карта|B1|Город и транспорт
+direction|направление|B1|Город и транспорт
+entrance|вход|B1|Город и транспорт
+exit|выход|B1|Город и транспорт
+platform|платформа|B1|Город и транспорт
+delay|задержка|B1|Город и транспорт
+arrive|прибывать|B1|Город и транспорт
+depart|отправляться|B1|Город и транспорт
+traffic jam|пробка|B1|Город и транспорт
+fare|стоимость проезда|B1|Город и транспорт
+lesson|урок|A0|Учёба и работа
+subject|предмет|A0|Учёба и работа
+course|курс|A0|Учёба и работа
+class|класс|A0|Учёба и работа
+classroom|классная комната|A0|Учёба и работа
+desk|парта|A0|Учёба и работа
+notebook|тетрадь|A0|Учёба и работа
+textbook|учебник|A0|Учёба и работа
+dictionary|словарь|A1|Учёба и работа
+sentence|предложение|A1|Учёба и работа
+question|вопрос|A1|Учёба и работа
+answer|ответ|A1|Учёба и работа
+mistake|ошибка|A1|Учёба и работа
+mark|оценка|A1|Учёба и работа
+grade|оценка|A1|Учёба и работа
+exam|экзамен|A1|Учёба и работа
+test|тест|A1|Учёба и работа
+task|задание|A1|Учёба и работа
+project|проект|A1|Учёба и работа
+research|исследование|A1|Учёба и работа
+skill|навык|A1|Учёба и работа
+knowledge|знание|A1|Учёба и работа
+memory|память|A1|Учёба и работа
+language|язык|A2|Учёба и работа
+grammar|грамматика|A2|Учёба и работа
+vocabulary|словарный запас|A2|Учёба и работа
+pronunciation|произношение|A2|Учёба и работа
+spelling|правописание|A2|Учёба и работа
+meaning|значение|A2|Учёба и работа
+translate|переводить|A2|Учёба и работа
+explain|объяснять|A2|Учёба и работа
+repeat|повторять|A2|Учёба и работа
+revise|повторять материал|A2|Учёба и работа
+learn|учить|A2|Учёба и работа
+teach|преподавать|A2|Учёба и работа
+practise|практиковаться|A2|Учёба и работа
+solve|решать|A2|Учёба и работа
+calculate|вычислять|A2|Учёба и работа
+compare|сравнивать|A2|Учёба и работа
+describe|описывать|A2|Учёба и работа
+discuss|обсуждать|B1|Учёба и работа
+improve|улучшать|B1|Учёба и работа
+develop|развивать|B1|Учёба и работа
+achieve|достигать|B1|Учёба и работа
+career|карьера|B1|Учёба и работа
+salary|зарплата|B1|Учёба и работа
+job|работа|B1|Учёба и работа
+career|карьера|B1|Учёба и работа
+meeting|встреча|B1|Учёба и работа
+deadline|срок сдачи|B1|Учёба и работа
+travel|путешествовать|A0|Путешествия и отдых
+holiday|каникулы|A0|Путешествия и отдых
+vacation|отпуск|A0|Путешествия и отдых
+abroad|за границей|A0|Путешествия и отдых
+country|страна|A0|Путешествия и отдых
+capital|столица|A0|Путешествия и отдых
+island|остров|A0|Путешествия и отдых
+beach|пляж|A0|Путешествия и отдых
+coast|побережье|A1|Путешествия и отдых
+mountain|гора|A1|Путешествия и отдых
+forest|лес|A1|Путешествия и отдых
+lake|озеро|A1|Путешествия и отдых
+river|река|A1|Путешествия и отдых
+camp|лагерь|A1|Путешествия и отдых
+tent|палатка|A1|Путешествия и отдых
+hotel|отель|A1|Путешествия и отдых
+hostel|хостел|A1|Путешествия и отдых
+reservation|бронирование|A1|Путешествия и отдых
+passport|паспорт|A1|Путешествия и отдых
+visa|виза|A1|Путешествия и отдых
+suitcase|чемодан|A1|Путешествия и отдых
+backpack|рюкзак|A1|Путешествия и отдых
+luggage|багаж|A1|Путешествия и отдых
+ticket|билет|A2|Путешествия и отдых
+flight|рейс|A2|Путешествия и отдых
+airport|аэропорт|A2|Путешествия и отдых
+station|станция|A2|Путешествия и отдых
+guide|гид|A2|Путешествия и отдых
+tourist|турист|A2|Путешествия и отдых
+sightseeing|осмотр достопримечательностей|A2|Путешествия и отдых
+adventure|приключение|A2|Путешествия и отдых
+view|вид|A2|Путешествия и отдых
+landscape|пейзаж|A2|Путешествия и отдых
+photo|фотография|A2|Путешествия и отдых
+camera|камера|A2|Путешествия и отдых
+sunrise|рассвет|A2|Путешествия и отдых
+sunset|закат|A2|Путешествия и отдых
+weather|погода|A2|Путешествия и отдых
+sunny|солнечный|A2|Путешествия и отдых
+cloudy|облачный|A2|Путешествия и отдых
+rainy|дождливый|B1|Путешествия и отдых
+windy|ветреный|B1|Путешествия и отдых
+storm|шторм|B1|Путешествия и отдых
+temperature|температура|B1|Путешествия и отдых
+season|время года|B1|Путешествия и отдых
+spring|весна|B1|Путешествия и отдых
+summer|лето|B1|Путешествия и отдых
+autumn|осень|B1|Путешествия и отдых
+winter|зима|B1|Путешествия и отдых
+explore|исследовать|B1|Путешествия и отдых
+feeling|чувство|A0|Эмоции и общение
+emotion|эмоция|A0|Эмоции и общение
+happiness|счастье|A0|Эмоции и общение
+sadness|грусть|A0|Эмоции и общение
+anger|злость|A0|Эмоции и общение
+fear|страх|A0|Эмоции и общение
+surprise|удивление|A0|Эмоции и общение
+worry|беспокойство|A0|Эмоции и общение
+hope|надежда|A1|Эмоции и общение
+pride|гордость|A1|Эмоции и общение
+shame|стыд|A1|Эмоции и общение
+pleasure|удовольствие|A1|Эмоции и общение
+joy|радость|A1|Эмоции и общение
+stress|стресс|A1|Эмоции и общение
+calm|спокойный|A1|Эмоции и общение
+excited|взволнованный|A1|Эмоции и общение
+nervous|нервничающий|A1|Эмоции и общение
+upset|расстроенный|A1|Эмоции и общение
+angry|сердитый|A1|Эмоции и общение
+afraid|испуганный|A1|Эмоции и общение
+surprised|удивлённый|A1|Эмоции и общение
+worried|обеспокоенный|A1|Эмоции и общение
+proud|гордый|A1|Эмоции и общение
+lonely|одинокий|A2|Эмоции и общение
+relaxed|расслабленный|A2|Эмоции и общение
+confused|сбитый с толку|A2|Эмоции и общение
+disappointed|разочарованный|A2|Эмоции и общение
+hopeful|полный надежды|A2|Эмоции и общение
+conversation|разговор|A2|Эмоции и общение
+discussion|обсуждение|A2|Эмоции и общение
+message|сообщение|A2|Эмоции и общение
+reply|ответ|A2|Эмоции и общение
+promise|обещание|A2|Эмоции и общение
+reason|причина|A2|Эмоции и общение
+idea|идея|A2|Эмоции и общение
+opinion|мнение|A2|Эмоции и общение
+advice|совет|A2|Эмоции и общение
+suggestion|предложение|A2|Эмоции и общение
+argue|спорить|A2|Эмоции и общение
+agree|соглашаться|A2|Эмоции и общение
+disagree|не соглашаться|B1|Эмоции и общение
+believe|верить|B1|Эмоции и общение
+mean|иметь в виду|B1|Эмоции и общение
+mention|упоминать|B1|Эмоции и общение
+complain|жаловаться|B1|Эмоции и общение
+apologise|извиняться|B1|Эмоции и общение
+invite|приглашать|B1|Эмоции и общение
+introduce|представлять|B1|Эмоции и общение
+recommend|рекомендовать|B1|Эмоции и общение
+warn|предупреждать|B1|Эмоции и общение
+nature|природа|A0|Природа и здоровье
+environment|окружающая среда|A0|Природа и здоровье
+planet|планета|A0|Природа и здоровье
+earth|Земля|A0|Природа и здоровье
+air|воздух|A0|Природа и здоровье
+water|вода|A0|Природа и здоровье
+soil|почва|A0|Природа и здоровье
+energy|энергия|A0|Природа и здоровье
+climate|климат|A1|Природа и здоровье
+pollution|загрязнение|A1|Природа и здоровье
+waste|отходы|A1|Природа и здоровье
+recycle|перерабатывать|A1|Природа и здоровье
+protect|защищать|A1|Природа и здоровье
+wildlife|дикая природа|A1|Природа и здоровье
+animal|животное|A1|Природа и здоровье
+bird|птица|A1|Природа и здоровье
+insect|насекомое|A1|Природа и здоровье
+plant|растение|A1|Природа и здоровье
+tree|дерево|A1|Природа и здоровье
+flower|цветок|A1|Природа и здоровье
+grass|трава|A1|Природа и здоровье
+leaf|лист|A1|Природа и здоровье
+root|корень|A1|Природа и здоровье
+branch|ветка|A2|Природа и здоровье
+seed|семя|A2|Природа и здоровье
+stone|камень|A2|Природа и здоровье
+rock|скала|A2|Природа и здоровье
+desert|пустыня|A2|Природа и здоровье
+ocean|океан|A2|Природа и здоровье
+sea|море|A2|Природа и здоровье
+field|поле|A2|Природа и здоровье
+healthy|здоровый|A2|Природа и здоровье
+health|здоровье|A2|Природа и здоровье
+ill|больной|A2|Природа и здоровье
+sick|больной|A2|Природа и здоровье
+pain|боль|A2|Природа и здоровье
+headache|головная боль|A2|Природа и здоровье
+fever|температура|A2|Природа и здоровье
+cough|кашель|A2|Природа и здоровье
+cold|простуда|A2|Природа и здоровье
+medicine|лекарство|B1|Природа и здоровье
+doctor|врач|B1|Природа и здоровье
+nurse|медсестра|B1|Природа и здоровье
+patient|пациент|B1|Природа и здоровье
+exercise|упражнение|B1|Природа и здоровье
+sport|спорт|B1|Природа и здоровье
+rest|отдых|B1|Природа и здоровье
+sleep|сон|B1|Природа и здоровье
+habit|привычка|B1|Природа и здоровье
+nutrition|питание|B1|Природа и здоровье
+accept|принимать|A0|Важные глаголы и абстрактные слова
+allow|позволять|A0|Важные глаголы и абстрактные слова
+avoid|избегать|A0|Важные глаголы и абстрактные слова
+become|становиться|A0|Важные глаголы и абстрактные слова
+begin|начинать|A0|Важные глаголы и абстрактные слова
+belong|принадлежать|A0|Важные глаголы и абстрактные слова
+bring|приносить|A0|Важные глаголы и абстрактные слова
+build|строить|A0|Важные глаголы и абстрактные слова
+choose|выбирать|A1|Важные глаголы и абстрактные слова
+continue|продолжать|A1|Важные глаголы и абстрактные слова
+create|создавать|A1|Важные глаголы и абстрактные слова
+decide|решать|A1|Важные глаголы и абстрактные слова
+depend|зависеть|A1|Важные глаголы и абстрактные слова
+expect|ожидать|A1|Важные глаголы и абстрактные слова
+fail|терпеть неудачу|A1|Важные глаголы и абстрактные слова
+follow|следовать|A1|Важные глаголы и абстрактные слова
+happen|происходить|A1|Важные глаголы и абстрактные слова
+include|включать|A1|Важные глаголы и абстрактные слова
+increase|увеличивать|A1|Важные глаголы и абстрактные слова
+keep|хранить|A1|Важные глаголы и абстрактные слова
+leave|уходить|A1|Важные глаголы и абстрактные слова
+offer|предлагать|A1|Важные глаголы и абстрактные слова
+prepare|готовить|A1|Важные глаголы и абстрактные слова
+provide|обеспечивать|A2|Важные глаголы и абстрактные слова
+reach|достигать|A2|Важные глаголы и абстрактные слова
+receive|получать|A2|Важные глаголы и абстрактные слова
+remember|помнить|A2|Важные глаголы и абстрактные слова
+seem|казаться|A2|Важные глаголы и абстрактные слова
+share|делиться|A2|Важные глаголы и абстрактные слова
+spend|тратить|A2|Важные глаголы и абстрактные слова
+stay|оставаться|A2|Важные глаголы и абстрактные слова
+succeed|добиваться успеха|A2|Важные глаголы и абстрактные слова
+understand|понимать|A2|Важные глаголы и абстрактные слова
+wonder|интересоваться|A2|Важные глаголы и абстрактные слова
+appear|появляться|A2|Важные глаголы и абстрактные слова
+cause|вызывать|A2|Важные глаголы и абстрактные слова
+consider|рассматривать|A2|Важные глаголы и абстрактные слова
+discover|обнаруживать|A2|Важные глаголы и абстрактные слова
+encourage|подбадривать|A2|Важные глаголы и абстрактные слова
+establish|создавать|A2|Важные глаголы и абстрактные слова
+imagine|представлять|B1|Важные глаголы и абстрактные слова
+manage|справляться|B1|Важные глаголы и абстрактные слова
+notice|замечать|B1|Важные глаголы и абстрактные слова
+prevent|предотвращать|B1|Важные глаголы и абстрактные слова
+recognise|узнавать|B1|Важные глаголы и абстрактные слова
+reduce|сокращать|B1|Важные глаголы и абстрактные слова
+require|требовать|B1|Важные глаголы и абстрактные слова
+solve|решать|B1|Важные глаголы и абстрактные слова
+support|поддерживать|B1|Важные глаголы и абстрактные слова
+achieve|достигать|B1|Важные глаголы и абстрактные слова\naccommodation|жильё; размещение|A2|Путешествия и быт
+address|адрес|A1|Город и транспорт
+admission|вход; допуск|B1|Учёба и работа
+advertisement|реклама|B1|Общение и медиа
+air conditioning|кондиционер|A2|Путешествия и быт
+airline|авиакомпания|B1|Путешествия и быт
+airport lounge|зал ожидания аэропорта|B1|Путешествия и быт
+alarm|будильник; сигнал тревоги|A2|Путешествия и быт
+allowance|карманные деньги; пособие|B1|Деньги и общество
+ambulance|скорая помощь|A2|Здоровье и наука
+announcement|объявление|B1|Общение и медиа
+ankle|лодыжка|A2|Здоровье и наука
+appointment|встреча; запись к врачу|A2|Здоровье и наука
+architecture|архитектура|B1|Искусство и культура
+area|район; площадь|A1|Город и транспорт
+argument|спор; аргумент|B1|Общение и медиа
+arrival|прибытие|A2|Путешествия и быт
+artificial|искусственный|B1|Здоровье и наука
+assignment|задание|A2|Учёба и работа
+attitude|отношение; позиция|B1|Общение и медиа
+attraction|достопримечательность; привлекательность|A2|Путешествия и быт
+authority|власть; авторитет|B2|Деньги и общество
+available|доступный; имеющийся|A2|Учёба и работа
+background|происхождение; фон|B1|Общение и медиа
+baggage|багаж|A2|Путешествия и быт
+bakery|пекарня|A2|Еда и покупки
+balance|баланс; равновесие|B1|Деньги и общество
+barrier|преграда; барьер|B2|Деньги и общество
+battery|батарея; аккумулятор|A2|Технологии
+beard|борода|A2|Люди и характер
+belief|убеждение; вера|B1|Деньги и общество
+benefit|польза; преимущество|B1|Деньги и общество
+bicycle lane|велодорожка|A2|Город и транспорт
+bill|счёт; купюра|A2|Деньги и покупки
+biology|биология|A2|Учёба и работа
+blame|винить; вина|B2|Общение и медиа
+booking|бронирование|A2|Путешествия и быт
+border|граница|A2|Путешествия и быт
+brand|бренд; торговая марка|B1|Деньги и покупки
+budget|бюджет|B1|Деньги и общество
+cable|кабель|A2|Технологии
+candidate|кандидат|B1|Учёба и работа
+capacity|вместимость; способность|B2|Учёба и работа
+cash|наличные деньги|A2|Деньги и покупки
+celebration|празднование|A2|Искусство и культура
+cell|клетка; ячейка|B1|Здоровье и наука
+certificate|сертификат|A2|Учёба и работа
+challenge|сложная задача; вызов|B1|Учёба и работа
+charity|благотворительность|B1|Деньги и общество
+chemistry|химия|A2|Учёба и работа
+choice|выбор|A1|Общение и медиа
+citizenship|гражданство|B2|Деньги и общество
+coach|тренер; наставник|A2|Здоровье и наука
+code|код|A2|Технологии
+comment|комментарий|A2|Общение и медиа
+commerce|торговля|B2|Деньги и общество
+competition|соревнование; конкуренция|A2|Здоровье и наука
+complaint|жалоба|B1|Общение и медиа
+complexity|сложность|B2|Учёба и работа
+confidence|уверенность|B1|Люди и характер
+connection|связь; соединение|A2|Технологии
+consequence|последствие|B1|Деньги и общество
+construction|строительство|B1|Город и транспорт
+consumer|потребитель|B2|Деньги и общество
+contact|контакт; связь|A1|Общение и медиа
+context|контекст|B2|Общение и медиа
+contract|договор; контракт|B2|Учёба и работа
+contribution|вклад|B2|Деньги и общество
+control|контроль; управлять|A2|Учёба и работа
+convenience|удобство|B2|Люди и характер
+countryside|сельская местность|A2|Природа и экология
+craft|ремесло; мастерить|B1|Искусство и культура
+credit|кредит; заслуга|B1|Деньги и покупки
+crime|преступление|A2|Деньги и общество
+culture|культура|A2|Искусство и культура
+currency|валюта|B1|Деньги и покупки
+customer service|обслуживание клиентов|B1|Деньги и покупки
+damage|ущерб; повреждать|B1|Деньги и общество
+data|данные|A2|Технологии
+debate|дебаты; обсуждать|B2|Общение и медиа
+decade|десятилетие|B1|Время и общество
+decision|решение|A2|Учёба и работа
+delivery|доставка|A2|Деньги и покупки
+demand|спрос; требовать|B2|Деньги и общество
+department|отдел; кафедра|A2|Учёба и работа
+description|описание|A2|Общение и медиа
+design|дизайн; проектировать|A2|Искусство и культура
+destination|место назначения|A2|Путешествия и быт
+detail|деталь; подробность|A2|Общение и медиа
+development|развитие|B1|Деньги и общество
+device|устройство|A2|Технологии
+difficulty|трудность|A2|Люди и характер
+discount|скидка|A2|Деньги и покупки
+disease|болезнь|A2|Здоровье и наука
+distance|расстояние|A2|Город и транспорт
+distribution|распределение|B2|Деньги и общество
+document|документ|A2|Учёба и работа
+donation|пожертвование|B1|Деньги и общество
+drought|засуха|B2|Природа и экология
+earnings|заработок|B1|Деньги и покупки
+economy|экономика|B1|Деньги и общество
+education|образование|A2|Учёба и работа
+effect|эффект; влияние|B1|Учёба и работа
+efficiency|эффективность|B2|Учёба и работа
+effort|усилие|A2|Люди и характер
+election|выборы|B1|Деньги и общество
+electricity|электричество|A2|Технологии
+emergency|чрезвычайная ситуация|B1|Здоровье и наука
+employment|занятость; трудоустройство|B1|Учёба и работа
+engine|двигатель|A2|Технологии
+engineering|инженерное дело|B1|Технологии
+entertainment|развлечения|A2|Искусство и культура
+equipment|оборудование|A2|Технологии
+essay|сочинение; эссе|A2|Учёба и работа
+estimate|оценка; оценивать|B2|Учёба и работа
+evidence|доказательство|B2|Учёба и работа
+exchange|обмен; обменивать|B1|Деньги и покупки
+exhibition|выставка|B1|Искусство и культура
+expense|расход|B1|Деньги и покупки
+expert|эксперт|A2|Учёба и работа
+facility|учреждение; объект|B2|Город и транспорт
+failure|неудача; отказ|B1|Люди и характер
+feature|особенность; функция|B1|Технологии
+feedback|обратная связь|B1|Учёба и работа
+ferry|паром|A2|Путешествия и быт
+fiction|художественная литература|B1|Искусство и культура
+figure|цифра; фигура|B1|Учёба и работа
+flood|наводнение|A2|Природа и экология
+focus|сосредоточенность; фокус|B1|Учёба и работа
+forecast|прогноз|B1|Природа и экология
+foundation|основа; фонд|B2|Учёба и работа
+freedom|свобода|B1|Деньги и общество
+fuel|топливо|A2|Технологии
+function|функция|B1|Технологии
+generation|поколение|B1|Деньги и общество
+growth|рост|B1|Деньги и общество
+guarantee|гарантия; гарантировать|B2|Деньги и покупки
+guidance|руководство; рекомендации|B2|Учёба и работа
+harm|вред; вредить|B1|Здоровье и наука
+headline|заголовок|B1|Общение и медиа
+healthcare|здравоохранение|B1|Здоровье и наука
+heritage|наследие|B2|Искусство и культура
+highlight|выделять; главное|B2|Общение и медиа
+housing|жильё; жилищный фонд|B1|Город и транспорт
+identity|личность; идентичность|B2|Люди и характер
+impact|воздействие; влияние|B2|Деньги и общество
+income|доход|B1|Деньги и покупки
+industry|промышленность; отрасль|B1|Деньги и общество
+infection|инфекция|B1|Здоровье и наука
+influence|влияние; влиять|B1|Общение и медиа
+ingredient|ингредиент|A2|Еда и покупки
+initiative|инициатива|B2|Учёба и работа
+innovation|инновация|B2|Технологии
+instruction|инструкция|A2|Учёба и работа
+insurance|страхование|B1|Деньги и покупки
+intention|намерение|B1|Люди и характер
+interaction|взаимодействие|B2|Общение и медиа
+interest rate|процентная ставка|B2|Деньги и покупки
+interpretation|толкование; интерпретация|C1|Учёба и работа
+interview|собеседование; интервью|A2|Учёба и работа
+investment|инвестиция|B2|Деньги и покупки
+issue|проблема; вопрос|B1|Общение и медиа
+journal|журнал; дневник|A2|Искусство и культура
+justice|справедливость; правосудие|B2|Деньги и общество
+laboratory|лаборатория|A2|Учёба и работа
+landmark|знаковое место|B1|Путешествия и быт
+launch|запускать; запуск|B1|Технологии
+lecture|лекция|A2|Учёба и работа
+legal|законный; юридический|B2|Деньги и общество
+leisure|досуг|B1|Люди и характер
+literature|литература|B1|Искусство и культура
+location|местоположение|A2|Город и транспорт
+loss|потеря; убыток|B1|Деньги и покупки
+maintenance|обслуживание; технический уход|B2|Технологии
+majority|большинство|B2|Деньги и общество
+management|управление|B1|Учёба и работа
+manufacturer|производитель|B2|Деньги и общество
+measurement|измерение|B1|Здоровье и наука
+media|средства массовой информации|B1|Общение и медиа
+method|метод|A2|Учёба и работа
+migration|миграция|B2|Деньги и общество
+minority|меньшинство|B2|Деньги и общество
+mixture|смесь|A2|Здоровье и наука
+mood|настроение|A2|Люди и характер
+mortgage|ипотека|B2|Деньги и покупки
+motion|движение|B1|Здоровье и наука
+motivation|мотивация|B1|Люди и характер
+network|сеть|A2|Технологии
+obstacle|препятствие|B2|Люди и характер
+occasion|случай; событие|B1|Время и общество
+offence|оскорбление; правонарушение|B2|Деньги и общество
+operation|операция; работа механизма|B1|Здоровье и наука
+option|вариант|A2|Учёба и работа
+organization|организация|A2|Учёба и работа
+outcome|результат; исход|B2|Учёба и работа
+package|посылка; упаковка|A2|Деньги и покупки
+payment|платёж|A2|Деньги и покупки
+performance|выступление; результативность|B2|Искусство и культура
+permission|разрешение|A2|Общение и медиа
+personality|личность; характер|B1|Люди и характер
+perspective|точка зрения; перспектива|B2|Общение и медиа
+population|население|B1|Деньги и общество
+poverty|бедность|B2|Деньги и общество
+preference|предпочтение|B1|Люди и характер
+pressure|давление|B1|Здоровье и наука
+priority|приоритет|B1|Учёба и работа
+procedure|процедура|B2|Здоровье и наука
+process|процесс|A2|Учёба и работа
+production|производство|B1|Деньги и общество
+profession|профессия|A2|Учёба и работа
+profit|прибыль|B1|Деньги и покупки
+progress|прогресс|A2|Учёба и работа
+property|собственность; имущество|B2|Деньги и покупки
+proposal|предложение; проект|B2|Учёба и работа
+purpose|цель; назначение|A2|Учёба и работа
+quality|качество|A2|Деньги и покупки
+quantity|количество|B1|Учёба и работа
+reaction|реакция|B1|Здоровье и наука
+reality|реальность|B1|Общение и медиа
+receipt|чек; квитанция|A2|Деньги и покупки
+recommendation|рекомендация|B1|Общение и медиа
+recovery|восстановление|B1|Здоровье и наука
+reference|ссылка; справка|B2|Учёба и работа
+region|регион|A2|Город и транспорт
+registration|регистрация|B1|Путешествия и быт
+regulation|правило; норматив|B2|Деньги и общество
+reputation|репутация|B2|Люди и характер
+resource|ресурс|B1|Природа и экология
+response|ответ; реакция|A2|Общение и медиа
+result|результат|A1|Учёба и работа
+retail|розничная торговля|B2|Деньги и покупки
+review|отзыв; обзор|A2|Общение и медиа
+risk|риск|B1|Деньги и общество
+schedule|расписание|A2|Время и общество
+science|наука|A2|Учёба и работа
+security|безопасность|B1|Технологии
+selection|выбор; подбор|B1|Учёба и работа
+service|услуга; обслуживание|A2|Деньги и покупки
+shelter|убежище; приют|B1|Деньги и общество
+shortage|нехватка|B2|Деньги и общество
+solution|решение|A2|Учёба и работа
+source|источник|A2|Учёба и работа
+species|вид (биологический)|B2|Природа и экология
+standard|стандарт|B1|Учёба и работа
+statement|заявление; утверждение|B2|Общение и медиа
+strategy|стратегия|B2|Учёба и работа
+strength|сила; сильная сторона|A2|Люди и характер
+structure|структура|B1|Учёба и работа
+survey|опрос; исследование|B1|Учёба и работа
+symptom|симптом|B1|Здоровье и наука
+target|цель; целевая группа|B1|Учёба и работа
+technology|технология|A2|Технологии
+tendency|тенденция|B2|Деньги и общество
+tension|напряжение|B2|Здоровье и наука
+term|термин; срок|B1|Учёба и работа
+therapy|терапия|B2|Здоровье и наука
+tradition|традиция|A2|Искусство и культура
+transport|транспорт|A2|Город и транспорт
+treatment|лечение; обращение|B1|Здоровье и наука
+trend|тенденция; тренд|B1|Деньги и общество
+truth|правда|A2|Общение и медиа
+unemployment|безработица|B2|Деньги и общество
+university|университет|A1|Учёба и работа
+value|ценность; значение|A2|Деньги и общество
+version|версия|A2|Технологии
+victim|жертва|B1|Деньги и общество
+violence|насилие|B2|Деньги и общество
+volunteer|доброволец; добровольно работать|B1|Деньги и общество
+wealth|богатство|B2|Деньги и общество
+website|веб-сайт|A1|Технологии
+welfare|благополучие; социальная помощь|B2|Деньги и общество
+workforce|рабочая сила; персонал|B2|Учёба и работа
+workshop|мастерская; практический семинар|B1|Учёба и работа
+wound|рана|B1|Здоровье и наука
+abandon|оставлять; бросать|B2|Глаголы
+absorb|поглощать; усваивать|B2|Глаголы
+abstract|абстрактный|B2|Учёба и работа
+abuse|злоупотреблять; жестокое обращение|B2|Деньги и общество
+accelerate|ускорять|B2|Глаголы
+accompany|сопровождать|B1|Глаголы
+accomplish|выполнять; достигать|B2|Глаголы
+account for|объяснять; составлять долю|B2|Глаголы
+accumulate|накапливать|B2|Глаголы
+adapt|адаптироваться; приспосабливать|B1|Глаголы
+adequate|достаточный; соответствующий|B2|Прилагательные
+adjust|регулировать; приспосабливать|B2|Глаголы
+administer|управлять; проводить|C1|Глаголы
+advocate|поддерживать; выступать за|C1|Глаголы
+allocate|распределять; выделять|B2|Глаголы
+alter|изменять|B2|Глаголы
+anticipate|предвидеть; ожидать|B2|Глаголы
+appreciate|ценить; понимать|B1|Глаголы
+approach|подход; приближаться|B1|Глаголы
+arise|возникать|B2|Глаголы
+assess|оценивать|B2|Глаголы
+assign|назначать; поручать|B1|Глаголы
+assume|предполагать|B2|Глаголы
+attain|достигать|C1|Глаголы
+authenticate|подтверждать подлинность|C1|Технологии
+boost|повышать; усиливать|B2|Глаголы
+clarify|прояснять|B2|Глаголы
+collaborate|сотрудничать|B2|Глаголы
+compile|составлять; компилировать|C1|Глаголы
+comprehend|понимать|C1|Глаголы
+comprise|включать в себя|B2|Глаголы
+conclude|делать вывод; завершать|B1|Глаголы
+conduct|проводить; руководить|B2|Глаголы
+confine|ограничивать|C1|Глаголы
+confront|сталкиваться; противостоять|B2|Глаголы
+convey|передавать (мысль, чувство)|B2|Глаголы
+convince|убеждать|B1|Глаголы
+coordinate|координировать|B2|Глаголы
+cope with|справляться с|B2|Глаголы
+derive|получать; выводить|C1|Глаголы
+diminish|уменьшать(ся)|C1|Глаголы
+display|показывать; отображать|B1|Глаголы
+distinguish|различать|B2|Глаголы
+dominate|доминировать|B2|Глаголы
+elaborate|подробно разрабатывать; пояснять|C1|Глаголы
+eliminate|устранять|B2|Глаголы
+emerge|появляться; возникать|B2|Глаголы
+emphasise|подчёркивать|B2|Глаголы
+enable|давать возможность|B1|Глаголы
+enhance|улучшать; усиливать|B2|Глаголы
+ensure|обеспечивать|B1|Глаголы
+evaluate|оценивать|B2|Глаголы
+exceed|превышать|B2|Глаголы
+exclude|исключать|B1|Глаголы
+expand|расширять(ся)|B1|Глаголы
+exploit|использовать; эксплуатировать|C1|Глаголы
+facilitate|облегчать; содействовать|C1|Глаголы
+fluctuate|колебаться|C1|Глаголы
+formulate|формулировать|C1|Глаголы
+fulfil|выполнять; осуществлять|B2|Глаголы
+generate|создавать; производить|B2|Глаголы
+grant|предоставлять|B2|Глаголы
+implement|внедрять; осуществлять|B2|Глаголы
+imply|подразумевать|B2|Глаголы
+incorporate|включать; объединять|C1|Глаголы
+indicate|указывать|B1|Глаголы
+inevitably|неизбежно|B2|Наречия
+inhibit|сдерживать; препятствовать|C1|Глаголы
+initiate|начинать; инициировать|B2|Глаголы
+integrate|интегрировать; объединять|B2|Глаголы
+justify|обосновывать|B2|Глаголы
+maintain|поддерживать; сохранять|B1|Глаголы
+modify|изменять; модифицировать|B2|Глаголы
+monitor|контролировать; отслеживать|B2|Глаголы
+obtain|получать|B1|Глаголы
+occupy|занимать|B1|Глаголы
+omit|опускать; пропускать|B2|Глаголы
+perceive|воспринимать|C1|Глаголы
+persist|упорствовать; сохраняться|B2|Глаголы
+persuade|убеждать|B1|Глаголы
+pursue|преследовать; стремиться к|B2|Глаголы
+retain|сохранять; удерживать|B2|Глаголы
+reveal|раскрывать; обнаруживать|B1|Глаголы
+specify|точно указывать|B2|Глаголы
+stimulate|стимулировать|B2|Глаголы
+substitute|заменять|B2|Глаголы
+sustain|поддерживать; сохранять|C1|Глаголы
+undermine|подрывать|C1|Глаголы
+undertake|предпринимать; брать на себя|B2|Глаголы
+valid|действительный; обоснованный|B2|Прилагательные
+vital|жизненно важный|B2|Прилагательные
+vulnerable|уязвимый|B2|Прилагательные
+widespread|широко распространённый|B2|Прилагательные
+ambiguous|двусмысленный|C1|Прилагательные
+analytical|аналитический|C1|Прилагательные
+apparent|очевидный; кажущийся|B2|Прилагательные
+compelling|убедительный; захватывающий|C1|Прилагательные
+comprehensive|всесторонний; исчерпывающий|C1|Прилагательные
+considerable|значительный|B2|Прилагательные
+controversial|спорный|B2|Прилагательные
+crucial|решающий; крайне важный|B2|Прилагательные
+diverse|разнообразный|B2|Прилагательные
+efficient|эффективный|B1|Прилагательные
+eligible|имеющий право; подходящий|C1|Прилагательные
+essential|необходимый; основной|B1|Прилагательные
+explicit|ясно выраженный|C1|Прилагательные
+fundamental|фундаментальный; основной|B2|Прилагательные
+implicit|подразумеваемый|C1|Прилагательные
+inherent|присущий; неотъемлемый|C1|Прилагательные
+innovative|инновационный|B2|Прилагательные
+intense|интенсивный; сильный|B2|Прилагательные
+marginal|незначительный; предельный|C1|Прилагательные
+mutual|взаимный|B2|Прилагательные
+notable|заметный; примечательный|B2|Прилагательные
+preliminary|предварительный|C1|Прилагательные
+profound|глубокий; значительный|C1|Прилагательные
+prominent|выдающийся; заметный|C1|Прилагательные
+reluctant|неохотный|B2|Прилагательные
+relevant|относящийся к делу|B1|Прилагательные
+remarkable|замечательный; примечательный|B2|Прилагательные
+substantial|значительный; существенный|B2|Прилагательные
+sufficient|достаточный|B2|Прилагательные
+thorough|тщательный|B2|Прилагательные
+ultimate|окончательный; конечный|B2|Прилагательные
+unprecedented|беспрецедентный|C1|Прилагательные
+abundance|изобилие|B2|Абстрактные понятия
+accuracy|точность|B2|Учёба и работа
+acknowledge|признавать|B2|Глаголы
+acquisition|приобретение|C1|Деньги и общество
+adverse|неблагоприятный|C1|Прилагательные
+affordable|доступный по цене|B1|Деньги и покупки
+aggregate|совокупность; объединять|C1|Абстрактные понятия
+albeit|хотя и|C1|Связующие слова
+alongside|наряду с|B2|Связующие слова
+altogether|в целом; полностью|B2|Наречия
+amend|вносить поправки|C1|Глаголы
+analogy|аналогия|C1|Учёба и работа
+annual|ежегодный|B1|Прилагательные
+apparently|по-видимому|B2|Наречия
+applicable|применимый|C1|Прилагательные
+arbitrary|произвольный|C1|Прилагательные
+assurance|уверенность; гарантия|B2|Абстрактные понятия
+awareness|осведомлённость|B2|Абстрактные понятия
+bias|предвзятость|C1|Деньги и общество
+bulk|основная часть; объём|B2|Абстрактные понятия
+cease|прекращать|C1|Глаголы
+coherent|последовательный; связный|C1|Прилагательные
+coincide|совпадать|B2|Глаголы
+commence|начинать|C1|Глаголы
+compensate|компенсировать|B2|Глаголы
+complement|дополнять; дополнение|B2|Глаголы
+conceive|представлять; задумать|C1|Глаголы
+concurrent|одновременный|C1|Прилагательные
+consensus|согласие; консенсус|C1|Абстрактные понятия
+constitute|составлять; образовывать|C1|Глаголы
+constrain|ограничивать|C1|Глаголы
+contemporary|современный|B2|Прилагательные
+contradict|противоречить|B2|Глаголы
+conventional|традиционный; общепринятый|B2|Прилагательные
+correspond|соответствовать; переписываться|B2|Глаголы
+criterion|критерий|B2|Учёба и работа
+deduce|делать вывод|C1|Глаголы
+depict|изображать|B2|Глаголы
+deprive|лишать|C1|Глаголы
+devote|посвящать|B2|Глаголы
+differentiate|различать|C1|Глаголы
+disclose|раскрывать; разглашать|C1|Глаголы
+displace|перемещать; вытеснять|C1|Глаголы
+dispose|избавляться; располагать|B2|Глаголы
+dispute|спор; оспаривать|B2|Общение и медиа
+distort|искажать|C1|Глаголы
+diversity|разнообразие|B2|Деньги и общество
+domain|область; домен|B2|Технологии
+duration|продолжительность|B2|Время и общество
+empirical|эмпирический|C1|Учёба и работа
+endeavour|стремление; попытка|C1|Абстрактные понятия
+equivalent|эквивалентный; эквивалент|B2|Прилагательные
+ethical|этический|B2|Деньги и общество
+exaggerate|преувеличивать|B2|Глаголы
+expenditure|расходы|C1|Деньги и покупки
+extensive|обширный|B2|Прилагательные
+feasible|осуществимый|C1|Прилагательные
+forthcoming|предстоящий; готовый предоставить|C1|Прилагательные
+framework|структура; система|B2|Учёба и работа
+incentive|стимул|B2|Деньги и общество
+incidence|частота случаев|C1|Здоровье и наука`;
+
+// Дополнительная лексика C2: редкие, точные и стилистически окрашенные слова.
+const c2WordData = `aberration|отклонение от нормы|C2|Академическая лексика
+abeyance|временная приостановка|C2|Академическая лексика
+abhor|испытывать отвращение|C2|Чувства и оценка
+acquiesce|без возражений соглашаться|C2|Глаголы
+adroit|ловкий; искусный|C2|Прилагательные
+affable|любезный; приветливый|C2|Прилагательные
+alacrity|готовность; живость|C2|Чувства и оценка
+albeit|хотя; пусть даже|C2|Связки и выражения
+ameliorate|улучшать; смягчать|C2|Глаголы
+amenable|податливый; готовый согласиться|C2|Прилагательные
+anachronistic|анахроничный|C2|Прилагательные
+antithetical|противоположный по сути|C2|Прилагательные
+apocryphal|сомнительный; неподтверждённый|C2|Прилагательные
+apotheosis|высшая точка; обожествление|C2|Академическая лексика
+approbation|одобрение|C2|Чувства и оценка
+assiduous|усердный; старательный|C2|Прилагательные
+assuage|смягчать; утолять|C2|Глаголы
+attenuate|ослаблять; уменьшать|C2|Глаголы
+austere|строгий; аскетичный|C2|Прилагательные
+aver|утверждать; заявлять|C2|Глаголы
+bellicose|воинственный; задиристый|C2|Прилагательные
+benign|безвредный; благоприятный|C2|Прилагательные
+bolster|укреплять; подкреплять|C2|Глаголы
+burgeoning|быстро растущий|C2|Прилагательные
+byzantine|чрезвычайно сложный|C2|Прилагательные
+cajole|уговаривать лестью|C2|Глаголы
+calumny|клевета|C2|Общество и право
+capricious|переменчивый; капризный|C2|Прилагательные
+castigate|резко критиковать|C2|Глаголы
+caustic|язвительный; едкий|C2|Прилагательные
+chicanery|махинации; уловки|C2|Общество и право
+ circumspect|осмотрительный|C2|Прилагательные
+coalesce|объединяться; сливаться|C2|Глаголы
+commensurate|соразмерный|C2|Прилагательные
+compunction|угрызения совести|C2|Чувства и оценка
+concomitant|сопутствующий|C2|Прилагательные
+conflagration|масштабный пожар; конфликт|C2|Общество и право
+confluence|слияние; стечение обстоятельств|C2|Академическая лексика
+conjecture|предположение; строить гипотезу|C2|Академическая лексика
+conundrum|сложная загадка; дилемма|C2|Академическая лексика
+corpulent|тучный|C2|Прилагательные
+credulous|легковерный|C2|Прилагательные
+cryptic|загадочный; неясный|C2|Прилагательные
+culpable|виновный; заслуживающий порицания|C2|Прилагательные
+cursory|поверхностный; беглый|C2|Прилагательные
+daunting|пугающий своей сложностью|C2|Прилагательные
+dearth|нехватка; дефицит|C2|Академическая лексика
+debacle|полный провал|C2|Общество и право
+decorum|приличия; корректность|C2|Общение
+deleterious|вредный; пагубный|C2|Прилагательные
+demur|возражать; выражать сомнение|C2|Глаголы
+deride|высмеивать|C2|Глаголы
+despondent|унылый; подавленный|C2|Чувства и оценка
+didactic|назидательный; обучающий|C2|Прилагательные
+diffident|робкий; неуверенный|C2|Прилагательные
+dilatory|медлительный; затягивающий|C2|Прилагательные
+disparate|несопоставимый; разнородный|C2|Прилагательные
+discerning|проницательный|C2|Прилагательные
+discrepancy|расхождение; несоответствие|C2|Академическая лексика
+discretionary|предоставленный на усмотрение|C2|Прилагательные
+disparage|умалять; принижать|C2|Глаголы
+ebullient|жизнерадостный; энергичный|C2|Прилагательные
+efficacy|эффективность; действенность|C2|Академическая лексика
+egregious|вопиющий; возмутительный|C2|Прилагательные
+elucidate|прояснять; разъяснять|C2|Глаголы
+emollient|смягчающий; успокаивающий|C2|Прилагательные
+enervate|лишать сил|C2|Глаголы
+equanimity|невозмутимость; хладнокровие|C2|Чувства и оценка
+equitable|справедливый; беспристрастный|C2|Прилагательные
+esoteric|понятный узкому кругу специалистов|C2|Прилагательные
+evanescent|мимолётный; быстро исчезающий|C2|Прилагательные
+exacerbate|усугублять|C2|Глаголы
+exculpate|оправдывать; снимать вину|C2|Глаголы
+execrable|отвратительный; крайне плохой|C2|Прилагательные
+exigent|неотложный; требовательный|C2|Прилагательные
+expedient|целесообразный; удобный|C2|Прилагательные
+fastidious|привередливый; требовательный к деталям|C2|Прилагательные
+feckless|безответственный; неэффективный|C2|Прилагательные
+florid|витиеватый; чрезмерно украшенный|C2|Прилагательные
+fractious|раздражительный; неуживчивый|C2|Прилагательные
+garrulous|болтливый|C2|Прилагательные
+germane|относящийся к делу|C2|Прилагательные
+glib|беглый, но поверхностный|C2|Прилагательные
+gregarious|общительный|C2|Прилагательные
+immutable|неизменный|C2|Прилагательные
+impecunious|бедный; безденежный|C2|Прилагательные
+imperious|властный; высокомерный|C2|Прилагательные
+impetuous|порывистый; необдуманный|C2|Прилагательные
+inchoate|только формирующийся; незрелый|C2|Прилагательные
+inimical|враждебный; вредный|C2|Прилагательные
+inscrutable|непостижимый; загадочный|C2|Прилагательные
+insidious|коварный; незаметно вредящий|C2|Прилагательные
+intrepid|бесстрашный|C2|Прилагательные
+inveterate|закоренелый; давний|C2|Прилагательные
+juxtapose|сопоставлять рядом|C2|Глаголы
+laudable|похвальный|C2|Прилагательные
+loquacious|словоохотливый|C2|Прилагательные
+ magnanimous|великодушный|C2|Прилагательные
+maudlin|сентиментальный; слезливый|C2|Прилагательные
+munificent|щедрый|C2|Прилагательные
+ obfuscate|затемнять смысл; запутывать|C2|Глаголы
+obstinate|упрямый|C2|Прилагательные
+ostensible|кажущийся; заявленный|C2|Прилагательные
+parsimonious|скупой; чрезмерно экономный|C2|Прилагательные
+perfunctory|формальный; сделанный кое-как|C2|Прилагательные
+pervasive|всепроникающий; повсеместный|C2|Прилагательные
+petulant|раздражительный; капризный|C2|Прилагательные
+pragmatic|прагматичный|C2|Прилагательные
+precipitous|резкий; крутой; поспешный|C2|Прилагательные
+preclude|исключать возможность; препятствовать|C2|Глаголы
+proclivity|склонность|C2|Академическая лексика
+profligate|расточительный; распущенный|C2|Прилагательные
+proliferate|быстро множиться|C2|Глаголы
+quintessential|типичный; воплощающий суть|C2|Прилагательные
+recalcitrant|непокорный; неподатливый|C2|Прилагательные
+recondite|трудный для понимания; узкоспециальный|C2|Прилагательные
+relegate|отодвигать на второй план|C2|Глаголы
+reticent|сдержанный; неразговорчивый|C2|Прилагательные
+sagacious|мудрый; проницательный|C2|Прилагательные
+sanguine|оптимистичный; невозмутимый|C2|Прилагательные
+scrupulous|добросовестный; щепетильный|C2|Прилагательные
+spurious|ложный; поддельный|C2|Прилагательные
+staunch|непоколебимый; верный|C2|Прилагательные
+substantiate|подтверждать доказательствами|C2|Глаголы
+superfluous|излишний; ненужный|C2|Прилагательные
+surreptitious|тайный; скрытный|C2|Прилагательные
+taciturn|молчаливый; немногословный|C2|Прилагательные
+tenuous|неубедительный; слабый|C2|Прилагательные
+trepidation|тревога; опасение|C2|Чувства и оценка
+ ubiquitous|повсеместный|C2|Прилагательные
+unequivocal|недвусмысленный|C2|Прилагательные
+ unpalatable|неприятный; трудный для принятия|C2|Прилагательные
+ unscrupulous|беспринципный|C2|Прилагательные
+ vacillate|колебаться; быть нерешительным|C2|Глаголы
+ vex|досаждать; раздражать|C2|Глаголы
+ vicissitude|перипетия; превратность судьбы|C2|Академическая лексика
+ vitriolic|язвительный; исполненный злобы|C2|Прилагательные
+ whimsical|причудливый; прихотливый|C2|Прилагательные
+ wistful|тоскливо-мечтательный|C2|Чувства и оценка
+zealous|ревностный; рьяный|C2|Прилагательные`;
+c2WordData.split('\n').forEach(line=>{const [en,ru,level,group]=line.trim().split('|');if(en&&ru)words.push([en.trim(),ru.trim(),level,group]);});
+extraWordData.split('\n').forEach(line=>{const [en,ru,level,group]=line.split('|');if(en&&ru)words.push([en,ru,level==='A0'?'A1':level,group]);});
+words.forEach(w=>{if(w[2]==='A0')w[2]='A1';});
+const uniqueWords=[...new Map(words.map(w=>[w[0].toLowerCase(),w])).values()];
+words.splice(0,words.length,...uniqueWords);
+// Словарь начинается с B1: уровни A1–A2 здесь не показываются.
+words.splice(0,words.length,...words.filter(w=>['B1','B2','C1','C2'].includes(w[2])));
+const dictionaryTotal=document.getElementById('dictionaryTotal');if(dictionaryTotal)dictionaryTotal.textContent=words.length;
+let learnedWords=new Set();
+try{learnedWords=new Set(JSON.parse(localStorage.getItem('englishLearnedWords')||'[]'));}catch(e){}
+function saveLearned(){try{localStorage.setItem('englishLearnedWords',JSON.stringify([...learnedWords]));}catch(e){} updateProgress();}
+function toggleLearned(word){if(learnedWords.has(word))learnedWords.delete(word);else learnedWords.add(word);saveLearned();renderWords();renderCalendar();}
+function updateProgress(){const total=words.length,done=words.filter(w=>learnedWords.has(w[0])).length,pct=Math.round(done/total*100);const html=`<h3>📈 Прогресс словаря</h3><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><b>${done} из ${total} слов · ${pct}%</b><p class="muted">${['B1','B2','C1','C2'].map(level=>level+': '+words.filter(w=>w[2]===level&&learnedWords.has(w[0])).length+'/'+words.filter(w=>w[2]===level).length).join(' · ')}</p>`;const a=document.getElementById('homeProgress');if(a)a.innerHTML=html;const b=document.getElementById('calendarProgress');if(b)b.innerHTML=html;}
+function renderCalendar(){const box=document.getElementById('calendarDays');if(!box)return;updateProgress();const start=new Date();start.setHours(0,0,0,0);let html='';const days=Math.ceil(words.length/7);for(let d=0;d<days;d++){const date=new Date(start);date.setDate(start.getDate()+d);const batch=words.slice(d*7,(d+1)*7);const done=batch.filter(w=>learnedWords.has(w[0])).length;const dateText=date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'short'});html+=`<div class="card day-card ${d===0?'today':''}"><span class="tag">ДЕНЬ ${d+1} · ${done}/${batch.length} выучено</span><h3>${dateText}</h3><div class="day-words">${batch.map(w=>`<div class="word ${learnedWords.has(w[0])?'learned':''}"><div><strong>${w[0]}</strong><br><span class="muted">${w[1]}</span></div><button onclick="toggleLearned('${w[0]}')">${learnedWords.has(w[0])?'Выучено ✓':'Отметить'}</button></div>`).join('')}</div></div>`;}box.innerHTML=html;}
+function renderWords(){
+ let q=document.getElementById('wordSearch').value.toLowerCase();
+ let lv=document.getElementById('wordLevel').value;
+ let gr=document.getElementById('wordGroup').value;
+ let filtered=words.filter(w=>(w[0]+' '+w[1]).toLowerCase().includes(q)&&(lv==='Все'||w[2]===lv)&&(gr==='Все'||w[3]===gr));
+ document.getElementById('wordList').innerHTML='<p class="muted">Найдено слов: '+filtered.length+'</p>'+filtered.map(w=>'<div class="word '+(learnedWords.has(w[0])?'learned':'')+'"><div><strong>'+w[0]+'</strong><br><span class="muted">'+w[1]+'</span><br><small class="muted">'+w[3]+'</small></div><div style="text-align:right"><span class="tag">'+w[2]+'</span><br><button class="btn" onclick="toggleLearned(\''+w[0]+'\')">'+(learnedWords.has(w[0])?'Выучено ✓':'Выучил')+'</button></div></div>').join('');
+}
+function checkRadio(){
+ let v=document.querySelector('input[name="q1"]:checked');
+ document.getElementById('r1').textContent=!v?'Выбери ответ.':v.value==='is'?'Верно! She is a student.':'Неверно. Правильный ответ: is.';
+}
+function checkText(){
+ let v=document.getElementById('q2').value.trim().toLowerCase();
+ document.getElementById('r2').textContent=v==='went'?'Верно! Go → went.':'Попробуй ещё раз. Подсказка: go — неправильный глагол.';
+}
+function checkTranslation(){
+ let v=document.getElementById('q3').value.trim().toLowerCase().replace(/[.!?]/g,'').replace(/\s+/g,' ');
+ document.getElementById('r3').textContent=v==="i have already finished my work"||v==="i have finished my work already"?'Верно!':'Правильный вариант: I have already finished my work.';
+}
+function setTheme(theme){
+ document.body.dataset.theme=theme;
+ try{localStorage.setItem('englishTheme',theme)}catch(e){}
+ document.querySelectorAll('.theme-choice').forEach(b=>b.classList.remove('selected'));
+ const names={purple:'Фиолетовая',blue:'Синяя',green:'Зелёная',pink:'Розовая',dark:'Тёмная',light:'Светлая'};
+ document.querySelectorAll('.theme-choice').forEach(b=>{
+  if(b.textContent.trim().startsWith(names[theme]))b.classList.add('selected');
+ });
+}
+function setFont(size){
+ document.body.dataset.font=size;
+ try{localStorage.setItem('englishFont',size)}catch(e){}
+}
+function resetSettings(){
+ try{localStorage.removeItem('englishTheme');localStorage.removeItem('englishFont')}catch(e){}
+ document.getElementById('fontSetting').value='normal';
+ document.body.dataset.font='normal';
+ setTheme('purple');
+}
+function loadSettings(){
+ let theme='purple',font='normal';
+ try{theme=localStorage.getItem('englishTheme')||'purple';font=localStorage.getItem('englishFont')||'normal'}catch(e){}
+ document.body.dataset.font=font;
+ document.getElementById('fontSetting').value=font;
+ setTheme(theme);
+}
+function changeLanguage(){
+ const lang=document.getElementById('interfaceLang').value;
+ const labels={
+ ru:['Главная','Уроки','Темы и правила','Словарь','Календарь слов','Практика','Настройки ⚙️'],
+ en:['Home','Lessons','Topics & Rules','Dictionary','Vocabulary calendar','Practice','Settings ⚙️'],
+ it:['Home','Lezioni','Argomenti e regole','Dizionario','Calendario parole','Pratica','Impostazioni ⚙️'],
+ es:['Inicio','Lecciones','Temas y reglas','Diccionario','Calendario de palabras','Práctica','Ajustes ⚙️'],
+ de:['Start','Lektionen','Themen und Regeln','Wörterbuch','Wortkalender','Übung','Einstellungen ⚙️'],
+ fr:['Accueil','Leçons','Thèmes et règles','Dictionnaire','Calendrier des mots','Pratique','Paramètres ⚙️']
+ };
+ document.querySelectorAll('nav button').forEach((b,i)=>b.textContent=labels[lang][i]);
+}
+renderLessons();
+openLesson(currentLesson);
+renderTopics();
+renderWords();
+renderCalendar();
+updateProgress();
+loadSettings();
+</script>
+</body>
+</html>
