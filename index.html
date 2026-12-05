@@ -63,6 +63,9 @@ input[type=text],select.filter{padding:12px;border:1px solid var(--border);borde
 footer{text-align:center;padding:30px;color:var(--muted)}
 @media(max-width:700px){.lesson-layout{grid-template-columns:1fr}nav{position:static}header{padding:22px}}
 </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
 <header>
@@ -1523,5 +1526,12 @@ renderCalendar();
 updateProgress();
 loadSettings();
 </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+      });
+    }
+  </script>
 </body>
 </html>
