@@ -293,6 +293,8 @@ function openLesson(i){
  const blocks=(items,cls='rule')=>(items||[]).map(x=>'<div class="'+cls+'">'+x+'</div>').join('');
  const formationText=d.formation||('Главная схема этой темы: '+(l.rules||[]).join(' '));
  const whenText=d.when||('Ориентируйся на смысл предложения и ситуацию, а не только на отдельное слово-маркер. '+l.text+' Сравни примеры и проверь, какое значение нужно передать: факт, привычку, процесс, результат, условие или отношение говорящего.');
+ const guidedText='Сначала определи, какую мысль выражает предложение: действие, состояние, привычку, процесс, результат, возможность или условие. Затем найди главный глагол и проверь, какая форма нужна по смыслу и времени. После этого проверь порядок слов, вспомогательный глагол, отрицание и вопросительную форму. Не выбирай конструкцию только по одному слову-маркеру: например, слова already, just, since и for часто помогают, но решающим остаётся смысл всей фразы. Прочитай пример целиком, переведи его естественно и объясни, почему автор выбрал именно эту форму.';
+ const exampleAnalysis=(d.examples||l.examples||[]).map((ex,n)=>'<div class="example"><b>Разбор '+(n+1)+'.</b> '+ex+'<br><span class="muted">Обрати внимание на грамматическую форму и её роль в предложении. Сначала найди подлежащее и сказуемое, затем определи, что именно сообщает эта конструкция.</span></div>').join('');
  let homework=l.home||'';
  if(!homework || /Выполни письменную часть|Повтори конспект\. Составь 8 собственных примеров/i.test(homework)){
   homework='1. Повтори конспект и выпиши формулу/основные правила своими словами.\n2. Выполни классную работу без подсказок, затем сверься с ответами.\n3. Составь 8 собственных предложений по теме: 4 утвердительных, 2 отрицательных и 2 вопросительных (если эти формы применимы).\n4. Напиши небольшой текст на 80–100 слов, используя новую конструкцию не менее 5 раз.\n5. Найди и исправь 3 возможные ошибки, объяснив каждое исправление.';
@@ -302,9 +304,9 @@ function openLesson(i){
  document.getElementById('lessonContent').innerHTML=`
  <span class="tag">${l.level} · УРОК ${i+1} ИЗ ${lessons.length}</span><h2>${l.title}</h2>
  <div class="lesson-section"><h3>📘 1. Подробный конспект</h3><p>${d.theory||l.text}</p></div>
- <div class="lesson-section"><h3>🧩 2. Как строится правило</h3><p>${formationText}</p>${blocks(l.rules)}</div>
- <div class="lesson-section"><h3>🎯 3. Когда и зачем использовать</h3><p>${whenText}</p></div>
- <div class="lesson-section"><h3>💬 4. Примеры с переводом</h3>${blocks(d.examples||l.examples,'example')}</div>
+ <div class="lesson-section"><h3>🧩 2. Как строится правило</h3><p>${formationText}</p>${blocks(l.rules)}<p><b>Почему это важно:</b> порядок слов и грамматическая форма показывают, кто выполняет действие, когда оно происходит и является ли это утверждением, вопросом или отрицанием. Если изменить форму вспомогательного или основного глагола, смысл предложения может измениться. Поэтому проверяй каждую часть конструкции, а не только окончание.</p></div>
+ <div class="lesson-section"><h3>🎯 3. Когда и зачем использовать</h3><p>${whenText}</p><p><b>Как самостоятельно выбрать правильную форму:</b> ${guidedText}</p></div>
+ <div class="lesson-section"><h3>💬 4. Примеры с переводом и разбором</h3>${blocks(d.examples||l.examples,'example')}${exampleAnalysis}</div>
  <div class="lesson-section"><h3>⚠️ 5. Типичные ошибки</h3>${blocks(d.mistakes||[])}</div>
  <div class="lesson-section"><h3>✏️ 6. Классная работа</h3><div class="rule">${d.practice||l.classwork}</div></div>
  <details class="lesson-section answer-box"><summary>Показать ответы для самопроверки</summary><p>${d.answers||'Проверь ответы по правилам урока.'}</p></details>
@@ -2488,6 +2490,11 @@ const uniqueWords=[...new Map(words.map(w=>[w[0].toLowerCase(),w])).values()];
 words.splice(0,words.length,...uniqueWords);
 // Словарь показывает уровни A2–C2; базовые уровни A0–A1 не включаются.
 words.splice(0,words.length,...words.filter(w=>['A2','B1','B2','C1','C2'].includes(w[2])));
+// Единый порядок для словаря и календаря: уровень A2→C2, затем алфавит.
+const calendarLevelOrder={A2:0,B1:1,B2:2,C1:3,C2:4};
+const preferredWordOrder=['usually','always','sometimes','often','never'];
+const preferredWordRank=new Map(preferredWordOrder.map((word,index)=>[word,index]));
+words.sort((a,b)=>{const ar=preferredWordRank.has(a[0])?preferredWordRank.get(a[0]):-1;const br=preferredWordRank.has(b[0])?preferredWordRank.get(b[0]):-1;if(ar!==-1||br!==-1){if(ar===-1)return 1;if(br===-1)return -1;return ar-br;}return (calendarLevelOrder[a[2]]-calendarLevelOrder[b[2]])||a[0].localeCompare(b[0],'en',{sensitivity:'base'});});
 const dictionaryTotal=document.getElementById('dictionaryTotal');if(dictionaryTotal)dictionaryTotal.textContent=words.length;
 let learnedWords=new Set();
 try{learnedWords=new Set(JSON.parse(localStorage.getItem('englishLearnedWords')||'[]'));}catch(e){}
@@ -2559,7 +2566,9 @@ function renderWords(){
  let q=document.getElementById('wordSearch').value.toLowerCase();
  let lv=document.getElementById('wordLevel').value;
  let gr=document.getElementById('wordGroup').value;
- let filtered=words.filter(w=>(w[0]+' '+w[1]).toLowerCase().includes(q)&&(lv==='Все'||w[2]===lv)&&(gr==='Все'||w[3]===gr));
+ let levelOrder={A2:0,B1:1,B2:2,C1:3,C2:4};
+ const preferredOrder=['usually','always','sometimes','often','never'];
+ let filtered=words.filter(w=>(w[0]+' '+w[1]).toLowerCase().includes(q)&&(lv==='Все'||w[2]===lv)&&(gr==='Все'||w[3]===gr)).sort((a,b)=>{const ar=preferredOrder.indexOf(a[0]),br=preferredOrder.indexOf(b[0]);if(ar!==-1||br!==-1){if(ar===-1)return 1;if(br===-1)return -1;return ar-br;}return (levelOrder[a[2]]-levelOrder[b[2]])||a[0].localeCompare(b[0],'en',{sensitivity:'base'});});
  document.getElementById('wordList').innerHTML='<p class="muted">Найдено слов: '+filtered.length+'</p>'+filtered.map(w=>'<div class="word '+(learnedWords.has(w[0])?'learned':'')+'"><div><strong>'+w[0]+'</strong><br><span class="muted">'+w[1]+'</span><br><small class="muted">'+w[3]+'</small></div><div style="text-align:right"><span class="tag">'+w[2]+'</span><br><button class="btn" onclick="speakWord(\''+w[0].replace(/'/g, "\\'")+'\')">🔊</button> <button class="btn" onclick="toggleLearned(\''+w[0].replace(/'/g, "\\'")+'\')">'+(learnedWords.has(w[0])?'Выучено ✓':'Выучил')+'</button></div></div>').join('');
 }
 function checkRadio(){
@@ -2677,4 +2686,5 @@ loadSettings();
 </script>
 </body>
 </html>
+
 
