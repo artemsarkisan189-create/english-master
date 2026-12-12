@@ -4,8 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./apple-touch-icon-v2.png">
 <title>English Master</title>
 <style>
 :root{--bg:#f4f5ff;--card:#fff;--text:#242541;--muted:#777991;--accent:#6558e8;--soft:#eceaff;--border:#e8e8f2}
@@ -58,7 +56,7 @@ input[type=text],select.filter{padding:12px;border:1px solid var(--border);borde
 .progress-track{height:12px;background:var(--soft);border-radius:20px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;background:var(--accent);border-radius:20px;width:0}.day-card.today{border:2px solid var(--accent)}
 #calendarDays{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
 .day-words .word{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding:8px 0}
-.day-words button{border:0;border-radius:8px;padding:7px 10px;background:var(--soft);color:var(--accent);cursor:pointer}.day-card h3{margin-bottom:6px}.day-words{line-height:1.8;margin:10px 0}.word-actions button{border:0;border-radius:8px;padding:7px 10px;background:var(--soft);color:var(--accent);cursor:pointer}.word.learned{opacity:.62}.word.learned strong{text-decoration:line-through}.theme-choice{padding:15px;border:2px solid var(--border);border-radius:13px;cursor:pointer;background:var(--card);color:var(--text);text-align:center}
+.day-words button{border:0;border-radius:8px;padding:7px 10px;background:var(--soft);color:var(--accent);cursor:pointer}.day-card h3{margin-bottom:6px}.day-words{line-height:1.8;margin:10px 0}.word-actions button{border:0;border-radius:8px;padding:7px 10px;background:var(--soft);color:var(--accent);cursor:pointer}.word.learned{opacity:.82}.learned-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:0;min-height:145px;text-align:left;color:var(--text);cursor:pointer;box-shadow:0 5px 18px #25255008;transition:.15s;overflow:hidden}.learned-card:hover{transform:translateY(-3px);border-color:var(--accent)}.learned-card .card-front,.learned-card .card-back{padding:20px;min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:10px}.learned-card .card-back{display:none;background:var(--soft)}.learned-card.revealed .card-front{display:none}.learned-card.revealed .card-back{display:flex}.learned-card strong{font-size:23px;color:var(--accent)}.learned-card small{color:var(--muted)}.theme-choice{padding:15px;border:2px solid var(--border);border-radius:13px;cursor:pointer;background:var(--card);color:var(--text);text-align:center}
 .theme-choice.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
 .theme-circle{width:32px;height:32px;border-radius:50%;margin:0 auto 8px}
 .settings-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid var(--border)}
@@ -97,15 +95,6 @@ footer{text-align:center;padding:30px;color:var(--muted)}
   <button class="btn primary" onclick="showPage('lessons',document.querySelectorAll('nav button')[1])">Перейти к урокам →</button>
  </div>
  <div class="panel" id="homeProgress"></div>
- <h2>Уровни обучения</h2><p class="muted">Полная программа от начального A1 до мастерского C2: последовательно развивай грамматику, словарный запас и все языковые навыки.</p>
- <div class="cards">
-  <div class="card" onclick="filterLessons('A1')"><span class="tag">A1</span><h3>Начальный</h3><p class="muted">Базовые фразы, простая грамматика и повседневное общение.</p></div>
-  <div class="card" onclick="filterLessons('A2')"><span class="tag">A2</span><h3>Элементарный</h3><p class="muted">Общение в знакомых ситуациях и расширение грамматики.</p></div>
-  <div class="card" onclick="filterLessons('B1')"><span class="tag">B1</span><h3>Средний</h3><p class="muted">Уверенное общение, сложные конструкции и связная речь.</p></div>
-  <div class="card" onclick="filterLessons('B2')"><span class="tag">B2</span><h3>Выше среднего</h3><p class="muted">Свободное обсуждение, аргументация, сложная грамматика.</p></div>
-  <div class="card" onclick="filterLessons('C1')"><span class="tag">C1</span><h3>Продвинутый</h3><p class="muted">Нюансы смысла, академический и профессиональный английский.</p></div>
-  <div class="card" onclick="filterLessons('C2')"><span class="tag">C2</span><h3>Мастерский</h3><p class="muted">Тонкие смысловые оттенки, стилистика и свободное владение языком.</p></div>
- </div>
  <div class="panel">
   <h3>Как правильно заниматься</h3>
   <p class="muted">1. Прочитай конспект урока.<br>2. Разбери грамматические правила.<br>3. Прочитай примеры и переводы.<br>4. Выполни классную работу.<br>5. Проверь себя и сделай домашнее задание.<br>6. Повторяй новые слова из словаря.</p>
@@ -152,19 +141,11 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
 
 <section id="practice" class="page">
-  <h2>Практика</h2>
-  <p class="muted">Задания меняются: грамматика, перевод, словарный запас и выбор правильной формы. После проверки можно перейти к следующему упражнению.</p>
-  <div class="panel" id="practiceArea">
-   <span class="tag">ТРЕНИРОВКА</span>
-   <div id="practiceTask"></div>
-   <div id="practiceFeedback" class="result"></div>
-   <div class="lesson-nav">
-    <button class="btn primary" onclick="checkPractice()">Проверить ответ</button>
-    <button class="btn" onclick="nextPractice()">Следующее задание →</button>
-   </div>
-   <p class="muted" id="practiceScore">Правильных ответов: 0</p>
-  </div>
- </section>
+   <h2>Карточки пройденных слов</h2>
+   <p class="muted">Здесь собраны слова, которые ты отметил(а) как выученные в словаре или календаре. Нажми на карточку, чтобы увидеть перевод.</p>
+   <div class="panel" id="learnedCardsProgress"></div>
+   <div class="cards" id="learnedCards"></div>
+  </section>
 
 <section id="settings" class="page">
  <h2>Настройки приложения</h2>
@@ -275,6 +256,7 @@ function showPage(id,btn){
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  if(id==='calendar')renderCalendar();
+ if(id==='practice')renderLearnedCards();
  if(btn)btn.classList.add('active');
 }
 function renderLessons(){
@@ -2501,7 +2483,15 @@ const dictionaryTotal=document.getElementById('dictionaryTotal');if(dictionaryTo
 let learnedWords=new Set();
 try{learnedWords=new Set(JSON.parse(localStorage.getItem('englishLearnedWords')||'[]'));}catch(e){}
 function saveLearned(){try{localStorage.setItem('englishLearnedWords',JSON.stringify([...learnedWords]));}catch(e){} updateProgress();}
-function toggleLearned(word){if(learnedWords.has(word))learnedWords.delete(word);else learnedWords.add(word);saveLearned();renderWords();renderCalendar();}
+function toggleLearned(word){if(learnedWords.has(word))learnedWords.delete(word);else learnedWords.add(word);saveLearned();renderWords();renderCalendar();renderLearnedCards();}
+function renderLearnedCards(){
+ const box=document.getElementById('learnedCards');if(!box)return;
+ const learned=words.filter(w=>learnedWords.has(w[0]));
+ const progress=document.getElementById('learnedCardsProgress');
+ if(progress)progress.innerHTML=`<b>Выучено слов: ${learned.length}</b><p class="muted">Карточки обновляются автоматически при отметке слов.</p>`;
+ if(!learned.length){box.innerHTML='<div class="panel"><p class="muted">Пока нет пройденных слов. Отметь слова как выученные в словаре или календаре — они появятся здесь.</p></div>';return;}
+ box.innerHTML=learned.map(w=>`<button class="learned-card" type="button" onclick="this.classList.toggle('revealed')" aria-label="Показать перевод слова ${w[0]}"><span class="card-front"><small>${w[2]} · ${w[3]}</small><strong>${w[0]}</strong><small>Нажми, чтобы увидеть перевод</small></span><span class="card-back"><small>ПЕРЕВОД</small><strong>${w[1]}</strong><small>Нажми, чтобы вернуться</small></span></button>`).join('');
+}
 function updateProgress(){
  const total=words.length,done=words.filter(w=>learnedWords.has(w[0])).length,pct=total?Math.round(done/total*100):0;
  const levels=['A2','B1','B2','C1','C2'];
@@ -2669,12 +2659,12 @@ function loadSettings(){
 function changeLanguage(){
  const lang=document.getElementById('interfaceLang').value;
  const labels={
- ru:['Главная','Уроки','Темы и правила','Словарь','Календарь слов','Практика','Настройки ⚙️'],
- en:['Home','Lessons','Topics & Rules','Dictionary','Vocabulary calendar','Practice','Settings ⚙️'],
- it:['Home','Lezioni','Argomenti e regole','Dizionario','Calendario parole','Pratica','Impostazioni ⚙️'],
- es:['Inicio','Lecciones','Temas y reglas','Diccionario','Calendario de palabras','Práctica','Ajustes ⚙️'],
- de:['Start','Lektionen','Themen und Regeln','Wörterbuch','Wortkalender','Übung','Einstellungen ⚙️'],
- fr:['Accueil','Leçons','Thèmes et règles','Dictionnaire','Calendrier des mots','Pratique','Paramètres ⚙️']
+ ru:['Главная','Уроки','Темы и правила','Словарь','Календарь слов','Карточки','Настройки ⚙️'],
+ en:['Home','Lessons','Topics & Rules','Dictionary','Vocabulary calendar','Cards','Settings ⚙️'],
+ it:['Home','Lezioni','Argomenti e regole','Dizionario','Calendario parole','Schede','Impostazioni ⚙️'],
+ es:['Inicio','Lecciones','Temas y reglas','Diccionario','Calendario de palabras','Tarjetas','Ajustes ⚙️'],
+ de:['Start','Lektionen','Themen und Regeln','Wörterbuch','Wortkalender','Karten','Einstellungen ⚙️'],
+ fr:['Accueil','Leçons','Thèmes et règles','Dictionnaire','Calendrier des mots','Cartes','Paramètres ⚙️']
  };
  document.querySelectorAll('nav button').forEach((b,i)=>b.textContent=labels[lang][i]);
 }
@@ -2683,10 +2673,9 @@ openLesson(currentLesson);
 renderTopics();
 renderWords();
 renderCalendar();
+renderLearnedCards();
 updateProgress();
 loadSettings();
 </script>
 </body>
 </html>
-
-
